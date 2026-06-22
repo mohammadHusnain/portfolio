@@ -1,0 +1,25 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#020713"/>
+  <path d="M0 0h1200v630H0V0Z" fill="url(#bg)"/>
+  <g opacity=".2" stroke="#38BDF8" stroke-width="1">
+    <path d="M98 148c126-90 246-84 360 18 82 73 178 68 284-16 90-71 174-75 270-12"/>
+    <path d="M66 266c132-78 258-68 378 31 102 84 214 79 336-15 90-70 181-70 273 0"/>
+    <path d="M120 418c103-52 205-44 307 26 105 72 214 64 326-24 94-74 191-69 291 15"/>
+  </g>
+  <g transform="translate(758 96) rotate(-14 150 150)">
+    <circle cx="150" cy="150" r="122" stroke="#38BDF8" stroke-width="48" opacity=".72"/>
+    <circle cx="150" cy="150" r="92" stroke="#FB7185" stroke-width="32" opacity=".62"/>
+    <circle cx="150" cy="150" r="45" fill="#FDBA74" opacity=".88"/>
+  </g>
+  <text x="80" y="210" fill="#FDBA74" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">FULL STACK ENGINEER</text>
+  <text x="76" y="330" fill="#F8FAFC" font-family="Inter, Arial, sans-serif" font-size="86" font-weight="700">Muhammad Husnain</text>
+  <text x="82" y="394" fill="#9AA9BD" font-family="Inter, Arial, sans-serif" font-size="28">React.js | Next.js | Node.js | MongoDB | AWS</text>
+  <path d="M82 466h180" stroke="#38BDF8" stroke-width="4"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#041A32"/>
+      <stop offset=".5" stop-color="#020713"/>
+      <stop offset="1" stop-color="#01040D"/>
+    </linearGradient>
+  </defs>
+</svg>
