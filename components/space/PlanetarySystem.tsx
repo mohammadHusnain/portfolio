@@ -129,7 +129,7 @@ export function PlanetarySystem({ className }: PlanetarySystemProps) {
     <div
       aria-label="Solar system illustration featuring Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune."
       className={cx(
-        "glass-panel glass-cool isolate min-h-[31rem] overflow-hidden p-5 sm:p-6",
+        "glass-panel glass-cool isolate min-h-[22rem] overflow-hidden p-4 sm:min-h-[31rem] sm:p-6",
         className
       )}
       data-reveal-item
@@ -160,7 +160,7 @@ export function PlanetarySystem({ className }: PlanetarySystemProps) {
         position={{ left: "16%", bottom: "21%" }}
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[25.5rem] max-w-[30rem] items-center justify-center">
+      <div className="relative z-10 mx-auto flex min-h-[17.5rem] max-w-[30rem] items-center justify-center sm:min-h-[25.5rem]">
         <div
           aria-hidden="true"
           className="absolute inset-4 rounded-full border border-white/5 bg-[radial-gradient(circle,rgba(255,255,255,0.04),transparent_58%)]"
@@ -179,7 +179,7 @@ export function PlanetarySystem({ className }: PlanetarySystemProps) {
                     scale: [1, 1.04, 1],
                   }
             }
-            className="absolute left-1/2 top-1/2 z-20 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full border border-amber/30 bg-[radial-gradient(circle_at_35%_30%,#fff7ed,#fbbf24_38%,#f97316_68%,#7c2d12_100%)] shadow-[0_0_48px_rgba(251,191,36,0.5)]"
+            className="absolute left-1/2 top-1/2 z-20 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-amber/30 bg-[radial-gradient(circle_at_35%_30%,#fff7ed,#fbbf24_38%,#f97316_68%,#7c2d12_100%)] shadow-[0_0_48px_rgba(251,191,36,0.5)] sm:h-14 sm:w-14"
             transition={{ duration: 5, ease: "easeInOut", repeat: Infinity }}
           />
 

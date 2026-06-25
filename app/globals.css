@@ -250,7 +250,7 @@ main {
 
 @layer components {
   .section-pad {
-    @apply px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-32;
+    @apply px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32;
     overflow-x: clip;
   }
 
@@ -371,6 +371,7 @@ main {
   .glass-panel {
     @apply rounded-panel border border-border/40 bg-surface/45 shadow-inset backdrop-blur-xl backdrop-saturate-150;
     position: relative;
+    min-width: 0;
     overflow: hidden;
     box-shadow:
       0 8px 32px rgb(0 0 0 / 0.25),
@@ -579,6 +580,7 @@ main {
   .surface-panel {
     @apply rounded-panel border border-border/40 shadow-inset backdrop-blur-xl backdrop-saturate-150;
     position: relative;
+    min-width: 0;
     background-color: rgb(var(--color-surface) / 0.45);
     box-shadow:
       0 8px 32px rgb(0 0 0 / 0.25),
@@ -1311,6 +1313,21 @@ main {
 }
 
 @media (max-width: 767px) {
+  .split-heading,
+  .section-heading,
+  .section-kicker {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .split-heading {
+    gap: 0.12em;
+  }
+
+  .section-depth-field {
+    display: none;
+  }
+
   .space-background__stars,
   .starfield {
     opacity: calc(var(--space-stars-opacity) * 0.58);
@@ -1325,6 +1342,22 @@ main {
   .celestial-planet,
   .celestial-sphere {
     max-width: 42vw;
+  }
+
+  .celestial-sun {
+    max-width: 58vw;
+  }
+
+  .crescent-moon {
+    width: clamp(4rem, 18vw, 5.4rem);
+  }
+
+  .paper-plane {
+    width: clamp(5.5rem, 34vw, 8rem);
+  }
+
+  .ambient-bird {
+    width: clamp(1.4rem, 8vw, 2.2rem);
   }
 
   .celestial-hide-mobile {

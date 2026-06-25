@@ -31,7 +31,7 @@ function AboutStatCard({ stat }: { stat: AboutStat }) {
   const Icon = stat.icon;
 
   return (
-    <article className="glass-panel glass-cool p-5" data-reveal-item>
+    <article className="glass-panel glass-cool p-4 sm:p-5" data-reveal-item>
       <div className="flex items-center gap-3">
         <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-accent/10 text-accent shadow-inset">
           <Icon aria-hidden={true} className="h-5 w-5" />
@@ -40,7 +40,7 @@ function AboutStatCard({ stat }: { stat: AboutStat }) {
           {stat.label}
         </p>
       </div>
-      <p className="mt-5 font-display text-h3 font-bold text-foreground">
+      <p className="mt-4 font-display text-h3 font-bold text-foreground sm:mt-5">
         {value}
         {stat.suffix}
       </p>
@@ -94,20 +94,20 @@ export function About() {
       </div>
 
       <div className="portfolio-container relative z-10 grid gap-8 lg:grid-cols-[minmax(320px,0.86fr)_minmax(0,1fr)] lg:items-center">
-        <PlanetarySystem />
+        <PlanetarySystem className="order-2 lg:order-1" />
 
-        <div data-reveal-item>
+        <div className="order-1 lg:order-2" data-reveal-item>
           <p className="section-kicker">PROFILE</p>
           <SplitHeading
             accent="building end-to-end web applications."
             accentStyle="amber"
             lead="Full stack engineer"
           />
-          <p className="mt-6 max-w-3xl text-body text-muted">
+          <p className="mt-5 max-w-3xl text-small text-muted sm:mt-6 sm:text-body">
             {profile.aboutSummary}
           </p>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-3">
             {stats.map((stat) => (
               <AboutStatCard key={stat.label} stat={stat} />
             ))}
