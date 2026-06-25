@@ -70,11 +70,11 @@ export default function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <main
-      className="section-pad min-h-screen pt-24"
+      className="section-pad min-h-screen pt-20 sm:pt-24"
       data-project-slug={project.slug}
     >
       <article className="surface-panel portfolio-container-narrow overflow-hidden">
-        <div className="relative aspect-[16/9] border-b border-border/80">
+        <div className="relative min-h-[25rem] border-b border-border/80 sm:aspect-[16/9] sm:min-h-0">
           <Image
             alt={project.imageAlt}
             blurDataURL={project.blurDataURL}
@@ -86,18 +86,18 @@ export default function ProjectPage({ params }: ProjectPageProps) {
             src={project.image}
           />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,7,19,0.14),rgba(2,7,19,0.86))]" />
-          <div className="absolute bottom-0 left-0 max-w-4xl p-5 sm:p-10">
+          <div className="absolute bottom-0 left-0 max-w-4xl p-4 sm:p-10">
             <p className="section-kicker">{project.role}</p>
-            <h1 className="mt-4 font-display text-h1 font-semibold text-foreground">
+            <h1 className="mt-3 break-words font-display text-h2 font-semibold text-foreground sm:mt-4 sm:text-h1">
               {project.title}
             </h1>
-            <p className="mt-5 max-w-3xl text-body text-muted">
+            <p className="mt-4 max-w-3xl text-small text-muted sm:mt-5 sm:text-body">
               {project.summary}
             </p>
           </div>
         </div>
 
-        <div className="grid min-w-0 gap-8 p-5 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.72fr)]">
+        <div className="grid min-w-0 gap-8 p-4 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.72fr)]">
           <section aria-labelledby="project-description">
             <h2
               className="font-display text-h4 font-semibold text-foreground"
@@ -119,7 +119,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
             </ul>
           </section>
 
-          <aside className="topographic-panel rounded-panel border border-border/80 bg-background/35 p-5">
+          <aside className="topographic-panel rounded-panel border border-border/80 bg-background/35 p-4 sm:p-5">
             <h2 className="font-display text-h4 font-semibold text-foreground">
               Stack
             </h2>
@@ -129,7 +129,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
 
                 return (
                   <span
-                    className="inline-flex min-h-9 items-center gap-2 rounded-control border border-border/80 bg-background/35 px-3 py-1.5 text-small text-muted"
+                    className="inline-flex min-h-9 max-w-full items-center gap-2 break-words rounded-control border border-border/80 bg-background/35 px-3 py-1.5 text-small text-muted"
                     key={technology}
                   >
                     {icon ? (
@@ -172,7 +172,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
       {nextProject ? (
         <div className="portfolio-container-narrow mt-8">
           <Link
-            className="surface-panel flex items-center justify-between gap-5 p-5 transition-colors hover:border-accent hover:bg-surface-hover focus-visible:border-accent focus-visible:outline-none"
+            className="surface-panel flex flex-col items-start justify-between gap-4 p-5 transition-colors hover:border-accent hover:bg-surface-hover focus-visible:border-accent focus-visible:outline-none sm:flex-row sm:items-center sm:gap-5"
             data-cursor="hover"
             href={`/projects/${nextProject.slug}`}
           >

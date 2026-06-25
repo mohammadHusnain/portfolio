@@ -106,7 +106,10 @@ export function Projects() {
     };
   }, []);
 
-  function handleDrag(_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) {
+  function handleDrag(
+    _: MouseEvent | TouchEvent | PointerEvent,
+    info: PanInfo
+  ) {
     if (!carouselRef.current) {
       return;
     }
@@ -153,11 +156,11 @@ export function Projects() {
 
       <div
         aria-label="Selected projects carousel"
-        className="relative z-10 mt-12 overflow-x-auto pb-8 horizontal-snap px-[max(1rem,calc((100vw-54rem)/2))]"
+        className="relative z-10 mt-10 overflow-x-auto pb-8 horizontal-snap px-3 sm:mt-12 sm:px-[max(1rem,calc((100vw-54rem)/2))]"
         ref={carouselRef}
       >
         <motion.div
-          className="flex cursor-grab gap-5 active:cursor-grabbing sm:gap-7"
+          className="flex cursor-grab gap-4 active:cursor-grabbing sm:gap-7"
           drag="x"
           dragConstraints={{ left: 0, right: 0 }}
           dragElastic={0}
@@ -166,7 +169,7 @@ export function Projects() {
         >
           {projects.map((project, index) => (
             <div
-              className="min-w-0 shrink-0 basis-[84vw] snap-center sm:basis-[36rem] lg:basis-[48rem]"
+              className="min-w-0 shrink-0 basis-[88vw] snap-center sm:basis-[36rem] lg:basis-[48rem]"
               data-project-card
               data-reveal-item
               key={project.id}

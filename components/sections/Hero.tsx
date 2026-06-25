@@ -25,20 +25,25 @@ function getLeadSummary(summary: string): string {
   return lead.endsWith(".") ? lead : `${lead}.`;
 }
 
-const heroRoles = ["MERN", "AI Integrations", "Scalable Web Apps", "SaaS Services"];
+const heroRoles = [
+  "MERN",
+  "AI Integrations",
+  "Scalable Web Apps",
+  "SaaS Services",
+];
 
 function RotatingTagline({ phrases }: { phrases: string[] }) {
   const { activeWord } = useRotatingWord(phrases, 2500);
 
   return (
-    <p className="relative inline-flex min-h-10 w-full flex-wrap items-center justify-center gap-2 overflow-hidden px-3 text-center text-small sm:min-h-11 sm:w-auto sm:gap-3 sm:px-10 sm:text-body">
+    <div className="relative inline-flex min-h-10 w-full flex-wrap items-center justify-center gap-2 overflow-hidden px-3 text-center text-small sm:min-h-11 sm:w-auto sm:gap-3 sm:px-10 sm:text-body">
       <span className="relative inline-flex min-h-10 w-full min-w-0 items-center justify-center overflow-hidden sm:w-auto sm:min-w-[17rem]">
         <AnimatePresence mode="wait">
           <motion.span
             animate={{ opacity: 1, y: 0 }}
             className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 bg-[linear-gradient(90deg,#fbbf24,#fb923c,#fef3c7)] bg-clip-text font-display text-[clamp(1.05rem,5vw,1.7rem)] font-bold text-transparent drop-shadow-[0_0_18px_rgba(251,191,36,0.35)]"
             exit={{ opacity: 0, y: -22 }}
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 1, y: 0 }}
             key={activeWord}
             transition={{ duration: 0.36, ease: "easeOut" }}
           >
@@ -52,7 +57,7 @@ function RotatingTagline({ phrases }: { phrases: string[] }) {
         opacity={0.34}
         position={{ right: "-2.5rem", top: "-1.45rem" }}
       />
-    </p>
+    </div>
   );
 }
 

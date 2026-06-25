@@ -130,10 +130,10 @@ export function Contact() {
   }
 
   const inputClassName =
-    "peer w-full rounded-full border border-cyan-200/20 bg-slate-950/60 px-5 pb-3 pt-8 text-white outline-none shadow-inset transition-[border-color,box-shadow,background-color] placeholder:text-transparent focus:border-cyan-200 focus:bg-slate-950/70 focus:shadow-[0_0_0_3px_rgba(103,232,249,0.14)] disabled:opacity-60";
-  const textAreaClassName = `${inputClassName} min-h-44 resize-y rounded-[1.5rem]`;
+    "peer w-full rounded-full border border-cyan-200/20 bg-slate-950/60 px-4 pb-3 pt-8 text-white outline-none shadow-inset transition-[border-color,box-shadow,background-color] placeholder:text-transparent focus:border-cyan-200 focus:bg-slate-950/70 focus:shadow-[0_0_0_3px_rgba(103,232,249,0.14)] disabled:opacity-60 sm:px-5";
+  const textAreaClassName = `${inputClassName} min-h-36 resize-y rounded-[1.5rem] sm:min-h-44`;
   const labelClassName =
-    "pointer-events-none absolute left-5 top-3 text-[0.68rem] font-semibold uppercase text-cyan-100/70 transition-colors peer-focus:text-cyan-100";
+    "pointer-events-none absolute left-4 top-3 text-[0.68rem] font-semibold uppercase text-cyan-100/70 transition-colors peer-focus:text-cyan-100 sm:left-5";
   const isSubmitting = submitState === "submitting";
 
   return (
@@ -145,16 +145,19 @@ export function Contact() {
     >
       <div className="celestial-layer">
         <PaperPlane
+          className="celestial-hide-mobile"
           opacity={0.36}
           position={{ right: "18vw", top: "7%" }}
         />
         <RingedPlanet
+          className="celestial-hide-mobile"
           opacity={0.34}
           position={{ right: "-5.5rem", top: "4%" }}
           size={190}
           tilt={-15}
         />
         <SpherePlanet
+          className="celestial-hide-mobile"
           opacity={0.32}
           position={{ right: "9vw", top: "25%" }}
           size={96}
@@ -164,22 +167,21 @@ export function Contact() {
 
       <div className="portfolio-container relative z-10">
         <div className="mx-auto max-w-4xl text-center" data-reveal-item>
-          <p className="section-kicker text-[#071528]">CONTACT</p>
+          <p className="section-kicker">CONTACT</p>
           <SplitHeading
             accent="something."
             accentStyle="gradient-teal"
             lead="Let's build"
-            tone="dark"
           />
-          <div className="mt-7 inline-flex rounded-full border border-white/65 bg-white/80 px-5 py-3 text-small font-semibold text-[#071528] shadow-[0_18px_48px_rgba(120,53,15,0.14)] backdrop-blur">
-            <Mail aria-hidden="true" className="mr-2 h-4 w-4" />
-            {profile.contact.email}
+          <div className="mt-6 inline-flex max-w-full flex-wrap items-center justify-center rounded-panel border border-white/65 bg-white/80 px-4 py-3 text-center text-small font-semibold text-[#071528] shadow-[0_18px_48px_rgba(120,53,15,0.14)] backdrop-blur sm:mt-7 sm:rounded-full sm:px-5">
+            <Mail aria-hidden="true" className="mr-2 h-4 w-4 shrink-0" />
+            <span className="min-w-0 break-all">{profile.contact.email}</span>
           </div>
         </div>
 
         <motion.form
           animate={shakeControls}
-          className="contact-panel glass-panel glass-dusk relative mt-12 overflow-hidden p-5 sm:p-7 lg:p-9"
+          className="contact-panel glass-panel glass-dusk relative mx-auto mt-10 max-w-4xl overflow-hidden p-4 sm:mt-12 sm:p-7 lg:p-9"
           data-reveal-item
           noValidate
           onSubmit={handleSubmit}
@@ -270,13 +272,16 @@ export function Contact() {
 
             <Magnetic className="contact-field w-full" strength={14}>
               <button
-                className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full border border-cyan-200/45 bg-slate-950/70 px-6 py-4 text-small font-bold uppercase text-white shadow-[0_0_34px_rgba(103,232,249,0.16),inset_0_1px_0_rgba(255,255,255,0.12)] transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-cyan-100 hover:shadow-[0_0_48px_rgba(103,232,249,0.25),inset_0_1px_0_rgba(255,255,255,0.16)] focus-ring disabled:pointer-events-none disabled:opacity-60"
+                className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full border border-cyan-200/45 bg-slate-950/70 px-5 py-4 text-small font-bold uppercase text-white shadow-[0_0_34px_rgba(103,232,249,0.16),inset_0_1px_0_rgba(255,255,255,0.12)] transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-cyan-100 hover:shadow-[0_0_48px_rgba(103,232,249,0.25),inset_0_1px_0_rgba(255,255,255,0.16)] focus-ring disabled:pointer-events-none disabled:opacity-60 sm:px-6"
                 data-cursor="hover"
                 disabled={isSubmitting}
                 type="submit"
               >
                 {isSubmitting ? (
-                  <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
+                  <Loader2
+                    aria-hidden="true"
+                    className="h-4 w-4 animate-spin"
+                  />
                 ) : submitState === "success" ? (
                   <Check aria-hidden="true" className="h-4 w-4" />
                 ) : (
@@ -295,7 +300,7 @@ export function Contact() {
             {statusMessage ? (
               <motion.div
                 animate={{ opacity: 1, y: 0 }}
-                className="relative z-10 mt-5 flex items-center gap-3 text-small text-muted"
+                className="relative z-10 mt-5 flex items-start gap-3 text-small text-muted"
                 exit={{ opacity: 0, y: -8 }}
                 initial={{ opacity: 0, y: 8 }}
                 key={submitState}
@@ -331,14 +336,16 @@ export function Contact() {
           </AnimatePresence>
         </motion.form>
 
-        <div className="relative mt-14 h-40" data-reveal-item>
+        <div className="relative mt-10 h-24 sm:mt-14 sm:h-40" data-reveal-item>
           <RingedPlanet
+            className="celestial-hide-mobile"
             opacity={0.38}
             position={{ left: "-4rem", top: "-1rem" }}
             size={180}
             tilt={14}
           />
           <PaperPlane
+            className="celestial-hide-mobile"
             opacity={0.34}
             position={{ right: "10%", top: "2rem" }}
           />

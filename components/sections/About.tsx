@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  BriefcaseBusiness,
-  Code2,
-  FolderKanban,
-} from "lucide-react";
+import { BriefcaseBusiness, Code2, FolderKanban } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { PlanetarySystem } from "@/components/space/PlanetarySystem";
 import {

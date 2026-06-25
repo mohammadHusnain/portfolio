@@ -177,12 +177,36 @@ body::after {
 .space-background__stars {
   opacity: var(--space-stars-opacity);
   background-image:
-    radial-gradient(circle at 8% 12%, rgba(255, 255, 255, 0.82) 0 1px, transparent 1.2px),
-    radial-gradient(circle at 18% 38%, rgba(125, 211, 252, 0.72) 0 1px, transparent 1.2px),
-    radial-gradient(circle at 34% 18%, rgba(255, 255, 255, 0.58) 0 1px, transparent 1.2px),
-    radial-gradient(circle at 52% 62%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.2px),
-    radial-gradient(circle at 72% 26%, rgba(186, 230, 253, 0.68) 0 1px, transparent 1.2px),
-    radial-gradient(circle at 88% 52%, rgba(255, 255, 255, 0.64) 0 1px, transparent 1.2px);
+    radial-gradient(
+      circle at 8% 12%,
+      rgba(255, 255, 255, 0.82) 0 1px,
+      transparent 1.2px
+    ),
+    radial-gradient(
+      circle at 18% 38%,
+      rgba(125, 211, 252, 0.72) 0 1px,
+      transparent 1.2px
+    ),
+    radial-gradient(
+      circle at 34% 18%,
+      rgba(255, 255, 255, 0.58) 0 1px,
+      transparent 1.2px
+    ),
+    radial-gradient(
+      circle at 52% 62%,
+      rgba(255, 255, 255, 0.7) 0 1px,
+      transparent 1.2px
+    ),
+    radial-gradient(
+      circle at 72% 26%,
+      rgba(186, 230, 253, 0.68) 0 1px,
+      transparent 1.2px
+    ),
+    radial-gradient(
+      circle at 88% 52%,
+      rgba(255, 255, 255, 0.64) 0 1px,
+      transparent 1.2px
+    );
   background-size:
     18rem 18rem,
     24rem 24rem,
@@ -199,9 +223,22 @@ body::after {
   transform: scale(var(--space-sun-scale));
   transform-origin: 16% 12%;
   background:
-    radial-gradient(circle at 15% 10%, rgba(255, 255, 246, 0.96) 0 3rem, rgba(253, 186, 116, 0.62) 4.8rem, transparent 9rem),
-    radial-gradient(circle at 15% 10%, rgba(251, 191, 36, 0.34) 0 15rem, transparent 30rem),
-    radial-gradient(circle at 20% 18%, rgba(244, 114, 182, 0.18) 0 22rem, transparent 38rem);
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(255, 255, 246, 0.96) 0 3rem,
+      rgba(253, 186, 116, 0.62) 4.8rem,
+      transparent 9rem
+    ),
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(251, 191, 36, 0.34) 0 15rem,
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at 20% 18%,
+      rgba(244, 114, 182, 0.18) 0 22rem,
+      transparent 38rem
+    );
   filter: blur(0.2px);
   mix-blend-mode: screen;
   transition:
@@ -212,8 +249,16 @@ body::after {
 .space-background__haze {
   opacity: var(--space-haze-opacity);
   background:
-    radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.18), transparent 22rem),
-    radial-gradient(circle at 52% 84%, rgba(34, 211, 238, 0.14), transparent 30rem),
+    radial-gradient(
+      circle at 82% 18%,
+      rgba(255, 255, 255, 0.18),
+      transparent 22rem
+    ),
+    radial-gradient(
+      circle at 52% 84%,
+      rgba(34, 211, 238, 0.14),
+      transparent 30rem
+    ),
     linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.07) 100%);
   mix-blend-mode: soft-light;
   transition: opacity 180ms linear;
@@ -444,7 +489,11 @@ main {
         rgba(125, 211, 252, 0.14) 34%,
         transparent 52%
       ),
-      radial-gradient(circle at 18% 0%, rgba(34, 211, 238, 0.18), transparent 34%);
+      radial-gradient(
+        circle at 18% 0%,
+        rgba(34, 211, 238, 0.18),
+        transparent 34%
+      );
   }
 
   .glass-warm {
@@ -464,7 +513,11 @@ main {
         rgba(253, 186, 116, 0.14) 34%,
         transparent 52%
       ),
-      radial-gradient(circle at 20% 0%, rgba(251, 113, 133, 0.18), transparent 34%);
+      radial-gradient(
+        circle at 20% 0%,
+        rgba(251, 113, 133, 0.18),
+        transparent 34%
+      );
   }
 
   .glass-bright {
@@ -484,7 +537,11 @@ main {
         rgba(255, 255, 255, 0.62) 34%,
         transparent 52%
       ),
-      radial-gradient(circle at 20% 0%, rgba(251, 191, 36, 0.18), transparent 34%);
+      radial-gradient(
+        circle at 20% 0%,
+        rgba(251, 191, 36, 0.18),
+        transparent 34%
+      );
   }
 
   .glass-bright::after {
@@ -528,7 +585,11 @@ main {
         rgba(103, 232, 249, 0.16) 34%,
         transparent 52%
       ),
-      radial-gradient(circle at 18% 0%, rgba(14, 165, 233, 0.22), transparent 34%);
+      radial-gradient(
+        circle at 18% 0%,
+        rgba(14, 165, 233, 0.22),
+        transparent 34%
+      );
   }
 
   .glass-dusk .text-foreground,
@@ -653,12 +714,11 @@ main {
   }
 
   .topographic-panel {
-    background-image:
-      linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.08),
-        rgba(255, 255, 255, 0.02)
-      );
+    background-image: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.08),
+      rgba(255, 255, 255, 0.02)
+    );
     background-size: auto;
   }
 
@@ -1008,11 +1068,31 @@ main {
     inset: 0;
     opacity: var(--space-stars-opacity);
     background-image:
-      radial-gradient(circle at 12% 24%, rgba(255, 255, 255, 0.9) 0 1px, transparent 1.3px),
-      radial-gradient(circle at 32% 58%, rgba(186, 230, 253, 0.76) 0 1px, transparent 1.3px),
-      radial-gradient(circle at 54% 18%, rgba(255, 255, 255, 0.62) 0 1px, transparent 1.3px),
-      radial-gradient(circle at 76% 42%, rgba(125, 211, 252, 0.66) 0 1px, transparent 1.3px),
-      radial-gradient(circle at 88% 74%, rgba(255, 255, 255, 0.72) 0 1px, transparent 1.3px);
+      radial-gradient(
+        circle at 12% 24%,
+        rgba(255, 255, 255, 0.9) 0 1px,
+        transparent 1.3px
+      ),
+      radial-gradient(
+        circle at 32% 58%,
+        rgba(186, 230, 253, 0.76) 0 1px,
+        transparent 1.3px
+      ),
+      radial-gradient(
+        circle at 54% 18%,
+        rgba(255, 255, 255, 0.62) 0 1px,
+        transparent 1.3px
+      ),
+      radial-gradient(
+        circle at 76% 42%,
+        rgba(125, 211, 252, 0.66) 0 1px,
+        transparent 1.3px
+      ),
+      radial-gradient(
+        circle at 88% 74%,
+        rgba(255, 255, 255, 0.72) 0 1px,
+        transparent 1.3px
+      );
     background-size:
       15rem 15rem,
       20rem 20rem,
@@ -1058,19 +1138,34 @@ main {
 
   .celestial-sun__bloom--wide {
     inset: 0;
-    background: radial-gradient(circle, rgba(253, 224, 71, 0.32), rgba(251, 146, 60, 0.16) 34%, transparent 68%);
+    background: radial-gradient(
+      circle,
+      rgba(253, 224, 71, 0.32),
+      rgba(251, 146, 60, 0.16) 34%,
+      transparent 68%
+    );
     filter: blur(18px);
   }
 
   .celestial-sun__bloom--hot {
     inset: 22%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.92), rgba(251, 191, 36, 0.55) 38%, transparent 70%);
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.92),
+      rgba(251, 191, 36, 0.55) 38%,
+      transparent 70%
+    );
     filter: blur(6px);
   }
 
   .celestial-sun__core {
     inset: 37%;
-    background: radial-gradient(circle at 42% 38%, #ffffff, #fde68a 42%, #fb923c 100%);
+    background: radial-gradient(
+      circle at 42% 38%,
+      #ffffff,
+      #fde68a 42%,
+      #fb923c 100%
+    );
     box-shadow:
       0 0 28px rgba(255, 255, 255, 0.56),
       0 0 72px rgba(251, 146, 60, 0.42);
@@ -1095,7 +1190,11 @@ main {
     z-index: 1;
     border-radius: 9999px;
     background:
-      radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.78), transparent 0.75rem),
+      radial-gradient(
+        circle at 35% 28%,
+        rgba(255, 255, 255, 0.78),
+        transparent 0.75rem
+      ),
       radial-gradient(circle at 35% 32%, #f8d6aa, #bc6b74 42%, #34204d 100%);
     box-shadow:
       inset -1.5rem -1.4rem 2.5rem rgba(5, 10, 28, 0.56),
@@ -1129,7 +1228,11 @@ main {
     aspect-ratio: 1;
     border-radius: 9999px;
     background:
-      radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.86), transparent 0.55rem),
+      radial-gradient(
+        circle at 32% 28%,
+        rgba(255, 255, 255, 0.86),
+        transparent 0.55rem
+      ),
       radial-gradient(circle at 34% 32%, #dbeafe, #60a5fa 38%, #172554 100%);
     box-shadow:
       inset -1rem -1rem 2rem rgba(2, 6, 23, 0.5),

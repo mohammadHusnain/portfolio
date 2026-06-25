@@ -16,10 +16,10 @@ export function Footer() {
       className="relative px-4 py-8 sm:px-6 lg:px-8"
       data-section="footer"
     >
-      <div className="mx-auto flex max-w-7xl flex-col gap-5 border-t border-[#071528]/15 pt-6 text-small text-[#071528] md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 border-t border-[#071528]/15 pt-6 text-center text-small text-[#071528] md:flex-row md:justify-between md:text-left">
         <p>&copy; {currentYear} Muhammad Husnain. All rights reserved.</p>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-3">
           {profile.socials.map((social) => {
             const Icon = socialIcons[social.platform];
 

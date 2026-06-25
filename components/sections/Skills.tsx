@@ -142,7 +142,7 @@ function StackCard({ item }: { item: StackItem }) {
 
   return (
     <motion.article
-      className="group relative grid min-h-32 place-items-center overflow-hidden rounded-panel bg-white/10 p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_18px_44px_rgba(0,0,0,0.22)] backdrop-blur transition-[background-color,box-shadow,transform] hover:bg-white/15 hover:shadow-[0_24px_70px_rgba(56,189,248,0.14),inset_0_1px_0_rgba(255,255,255,0.14)]"
+      className="group relative grid min-h-28 place-items-center overflow-hidden rounded-panel bg-white/10 p-3 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_18px_44px_rgba(0,0,0,0.22)] backdrop-blur transition-[background-color,box-shadow,transform] hover:bg-white/15 hover:shadow-[0_24px_70px_rgba(56,189,248,0.14),inset_0_1px_0_rgba(255,255,255,0.14)] sm:min-h-32 sm:p-4"
       data-cursor="hover"
       data-skill-item
       onPointerLeave={tilt.bind.onPointerLeave}
@@ -159,10 +159,10 @@ function StackCard({ item }: { item: StackItem }) {
       />
       <Icon
         aria-hidden="true"
-        className="relative z-10 h-10 w-10 drop-shadow-[0_0_18px_currentColor]"
+        className="relative z-10 h-9 w-9 drop-shadow-[0_0_18px_currentColor] sm:h-10 sm:w-10"
         color={item.color}
       />
-      <span className="relative z-10 mt-3 block text-small font-semibold text-foreground">
+      <span className="relative z-10 mt-2 block break-words text-small font-semibold text-foreground sm:mt-3">
         {item.name}
       </span>
     </motion.article>
@@ -184,8 +184,8 @@ function StackGroupSection({
   const { accent, lead } = splitCategoryLabel(group.title);
 
   return (
-    <section className="relative py-10 first:pt-0" ref={categoryRef}>
-      <div className="mx-auto mb-8 max-w-3xl text-center">
+    <section className="relative py-8 first:pt-0 sm:py-10" ref={categoryRef}>
+      <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
         <SplitHeading
           accent={accent}
           accentStyle={group.accentStyle}
@@ -214,7 +214,7 @@ function StackGroupSection({
         )}
       </div>
 
-      <div className="relative z-10 grid [grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr))] gap-4">
+      <div className="relative z-10 grid [grid-template-columns:repeat(auto-fit,minmax(min(100%,7.25rem),1fr))] gap-3 sm:gap-4">
         {group.items.map((item) => (
           <StackCard item={item} key={`${group.title}-${item.name}`} />
         ))}
@@ -253,13 +253,9 @@ export function Skills() {
           />
         </div>
 
-        <div className="mt-16">
+        <div className="mt-12 sm:mt-16">
           {stackGroups.map((group, index) => (
-            <StackGroupSection
-              group={group}
-              index={index}
-              key={group.title}
-            />
+            <StackGroupSection group={group} index={index} key={group.title} />
           ))}
         </div>
       </div>

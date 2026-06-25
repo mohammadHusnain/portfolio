@@ -194,9 +194,7 @@ export function PlanetarySystem({ className }: PlanetarySystemProps) {
               />
               <motion.span
                 animate={
-                  reducedMotion
-                    ? undefined
-                    : { rotate: planet.angle + 360 }
+                  reducedMotion ? undefined : { rotate: planet.angle + 360 }
                 }
                 className="absolute inset-0"
                 initial={{ rotate: planet.angle }}
