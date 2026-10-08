@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { profile } from "@/data/profile";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
@@ -10,6 +10,7 @@ export function PageTransition() {
   const pathname = usePathname();
   const reducedMotion = useReducedMotion();
   const [isVisible, setIsVisible] = useState(false);
+  const isFirstRender = useRef(true);
   const initials = profile.name
     .split(" ")
     .map((part) => part.at(0))
@@ -18,6 +19,11 @@ export function PageTransition() {
     .join("");
 
   useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+
     if (reducedMotion) {
       setIsVisible(false);
       return;

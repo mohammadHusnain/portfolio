@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Providers } from "@/app/providers";
 import { profile } from "@/data/profile";
-import { outfitFont } from "@/app/fonts";
+import { interFont, outfitFont } from "@/app/fonts";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -49,7 +49,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"
-      className={outfitFont.variable}
+      className={`${outfitFont.variable} ${interFont.variable}`}
       data-theme="dark"
       suppressHydrationWarning
     >

@@ -7,7 +7,6 @@ import { RingedPlanet, SpherePlanet } from "@/components/space/CelestialDecor";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { profile } from "@/data/profile";
-import { useScrollReveal } from "@/lib/motion";
 import type { SocialPlatform } from "@/types";
 
 type IconProps = {
@@ -21,14 +20,11 @@ const socialIcons: Record<SocialPlatform, ComponentType<IconProps>> = {
 };
 
 export function Socials() {
-  const sectionRef = useScrollReveal<HTMLElement>();
-
   return (
     <section
       className="section-pad scroll-mt-18"
       data-section="socials"
       id="socials"
-      ref={sectionRef}
     >
       <div className="celestial-layer">
         <RingedPlanet

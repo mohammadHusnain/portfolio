@@ -1,9 +1,8 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { Bird, PaperPlane } from "@/components/space/CelestialDecor";
-import { useReducedMotion } from "@/lib/useReducedMotion";
 import { cx } from "@/lib/utils";
 
 interface PlanetSpec {
@@ -122,17 +121,47 @@ function planetStyle(planet: PlanetSpec): CSSProperties {
   };
 }
 
+function orbitRotatorStyle(planet: PlanetSpec): CSSProperties {
+  return {
+    "--start-angle": `${planet.angle}deg`,
+    animationDuration: `${planet.duration}s`,
+  } as CSSProperties;
+}
+
 export function PlanetarySystem({ className }: PlanetarySystemProps) {
-  const reducedMotion = useReducedMotion();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [isActive, setIsActive] = useState(false);
+
+  useEffect(() => {
+    const panel = panelRef.current;
+
+    if (!panel || typeof IntersectionObserver === "undefined") {
+      setIsActive(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsActive(Boolean(entry?.isIntersecting)),
+      { rootMargin: "200px 0px" }
+    );
+
+    observer.observe(panel);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   return (
     <div
       aria-label="Solar system illustration featuring Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune."
       className={cx(
-        "glass-panel glass-cool isolate min-h-[22rem] overflow-hidden p-4 sm:min-h-[31rem] sm:p-6",
+        "solar-system glass-panel glass-cool isolate min-h-[22rem] overflow-hidden p-4 sm:min-h-[31rem] sm:p-6",
+        isActive && "is-active",
         className
       )}
       data-reveal-item
+      ref={panelRef}
       role="img"
     >
       <div
@@ -166,21 +195,11 @@ export function PlanetarySystem({ className }: PlanetarySystemProps) {
           className="absolute inset-4 rounded-full border border-white/5 bg-[radial-gradient(circle,rgba(255,255,255,0.04),transparent_58%)]"
         />
         <div aria-hidden="true" className="relative aspect-square w-full">
-          <motion.span
-            animate={
-              reducedMotion
-                ? undefined
-                : {
-                    boxShadow: [
-                      "0 0 34px rgba(251, 191, 36, 0.42)",
-                      "0 0 58px rgba(251, 191, 36, 0.58)",
-                      "0 0 34px rgba(251, 191, 36, 0.42)",
-                    ],
-                    scale: [1, 1.04, 1],
-                  }
-            }
-            className="absolute left-1/2 top-1/2 z-20 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-amber/30 bg-[radial-gradient(circle_at_35%_30%,#fff7ed,#fbbf24_38%,#f97316_68%,#7c2d12_100%)] shadow-[0_0_48px_rgba(251,191,36,0.5)] sm:h-14 sm:w-14"
-            transition={{ duration: 5, ease: "easeInOut", repeat: Infinity }}
+          <span
+            className="orbit-core-glow pointer-events-none absolute left-1/2 top-1/2 z-10 h-20 w-20 rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.55),transparent_70%)] blur-md sm:h-28 sm:w-28"
+          />
+          <span
+            className="orbit-core absolute left-1/2 top-1/2 z-20 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-amber/30 bg-[radial-gradient(circle_at_35%_30%,#fff7ed,#fbbf24_38%,#f97316_68%,#7c2d12_100%)] shadow-[0_0_30px_rgba(251,191,36,0.4)] sm:h-14 sm:w-14"
           />
 
           {planets.map((planet) => (
@@ -192,17 +211,9 @@ export function PlanetarySystem({ className }: PlanetarySystemProps) {
                   transform: "translate(-50%, -50%)",
                 }}
               />
-              <motion.span
-                animate={
-                  reducedMotion ? undefined : { rotate: planet.angle + 360 }
-                }
-                className="absolute inset-0"
-                initial={{ rotate: planet.angle }}
-                transition={{
-                  duration: planet.duration,
-                  ease: "linear",
-                  repeat: Infinity,
-                }}
+              <span
+                className="orbit-rotator"
+                style={orbitRotatorStyle(planet)}
               >
                 <span
                   className="absolute left-1/2 top-1/2 z-30 block rounded-full border border-white/15"
@@ -212,7 +223,7 @@ export function PlanetarySystem({ className }: PlanetarySystemProps) {
                     <span className="absolute left-1/2 top-1/2 h-[38%] w-[190%] -translate-x-1/2 -translate-y-1/2 -rotate-12 rounded-full border border-amber/55" />
                   ) : null}
                 </span>
-              </motion.span>
+              </span>
             </div>
           ))}
         </div>

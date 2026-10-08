@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Menu, Sparkles, X } from "lucide-react";
-import { useLenis } from "@/app/providers";
 import { profile } from "@/data/profile";
 import { cx } from "@/lib/utils";
 
 const navLinks = [
+  { href: "#portfolio", label: "Portfolio" },
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
   { href: "#education", label: "Education" },
@@ -24,7 +24,6 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<SectionId>("#hero");
   const [hasScrolled, setHasScrolled] = useState(false);
-  const { lenis } = useLenis();
   const initials = profile.name
     .split(" ")
     .map((part) => part.at(0))
@@ -77,12 +76,6 @@ export function Navbar() {
 
   function handleNavClick(href: SectionId) {
     closeMenu();
-
-    if (lenis) {
-      lenis.scrollTo(href, { offset: -86 });
-      return;
-    }
-
     document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
   }
 

@@ -25,7 +25,7 @@ const config: Config = {
         aqua: "rgb(var(--color-aqua) / <alpha-value>)",
       },
       fontFamily: {
-        sans: ["var(--font-outfit)"],
+        sans: ["var(--font-inter)"],
         display: ["var(--font-outfit)"],
       },
       fontWeight: {

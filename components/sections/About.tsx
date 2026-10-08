@@ -12,7 +12,7 @@ import { SplitHeading } from "@/components/ui/SplitHeading";
 import { experience } from "@/data/experience";
 import { profile } from "@/data/profile";
 import { skills } from "@/data/skills";
-import { useCountUp, useScrollReveal } from "@/lib/motion";
+import { useCountUp } from "@/lib/motion";
 import { getExperienceYearCount, getTechnologyCount } from "@/lib/stats";
 
 interface AboutStat {
@@ -45,7 +45,6 @@ function AboutStatCard({ stat }: { stat: AboutStat }) {
 }
 
 export function About() {
-  const sectionRef = useScrollReveal<HTMLElement>();
   const stats: AboutStat[] = [
     {
       icon: BriefcaseBusiness,
@@ -68,12 +67,7 @@ export function About() {
   ];
 
   return (
-    <section
-      className="section-pad scroll-mt-18"
-      data-section="about"
-      id="about"
-      ref={sectionRef}
-    >
+    <section className="section-pad scroll-mt-18" data-section="about" id="about">
       <div className="celestial-layer">
         <Starfield />
         <CrescentMoon

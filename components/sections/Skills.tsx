@@ -34,7 +34,7 @@ import {
 } from "@/components/space/CelestialDecor";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import type { SplitHeadingAccentStyle } from "@/components/ui/SplitHeading";
-import { useScrollReveal, useTilt } from "@/lib/motion";
+import { useTilt } from "@/lib/motion";
 
 type BrandIcon = ComponentType<IconBaseProps>;
 
@@ -176,15 +176,10 @@ function StackGroupSection({
   group: StackGroup;
   index: number;
 }) {
-  const categoryRef = useScrollReveal<HTMLDivElement>({
-    itemSelector: "[data-skill-item]",
-    stagger: 0.045,
-    start: "top 76%",
-  });
   const { accent, lead } = splitCategoryLabel(group.title);
 
   return (
-    <section className="relative py-8 first:pt-0 sm:py-10" ref={categoryRef}>
+    <section className="relative py-8 first:pt-0 sm:py-10">
       <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
         <SplitHeading
           accent={accent}

@@ -1,25 +1,14 @@
 "use client";
 
 import type { PointerEvent } from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useGSAP } from "@gsap/react";
+import { useEffect, useMemo, useState } from "react";
 import {
   useMotionValue,
   useSpring,
   useTransform,
 } from "framer-motion";
 import type { MotionStyle } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/lib/useReducedMotion";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-interface UseScrollRevealOptions {
-  itemSelector?: string;
-  stagger?: number;
-  start?: string;
-}
 
 function useHoverCapable() {
   const [isHoverCapable, setIsHoverCapable] = useState(false);
@@ -40,56 +29,6 @@ function useHoverCapable() {
   }, []);
 
   return isHoverCapable;
-}
-
-export function useScrollReveal<T extends HTMLElement = HTMLDivElement>({
-  itemSelector = "[data-reveal-item]",
-  stagger = 0.08,
-  start = "top 80%",
-}: UseScrollRevealOptions = {}) {
-  const scopeRef = useRef<T>(null);
-  const reducedMotion = useReducedMotion();
-
-  useGSAP(
-    () => {
-      const scope = scopeRef.current;
-
-      if (!scope || reducedMotion) {
-        return;
-      }
-
-      const items = gsap.utils.toArray<HTMLElement>(
-        scope.querySelectorAll(itemSelector)
-      );
-
-      if (items.length === 0) {
-        return;
-      }
-
-      gsap.fromTo(
-        items,
-        {
-          opacity: 0,
-          y: 24,
-        },
-        {
-          duration: 0.68,
-          ease: "power3.out",
-          opacity: 1,
-          scrollTrigger: {
-            start,
-            toggleActions: "play none none reverse",
-            trigger: scope,
-          },
-          stagger,
-          y: 0,
-        }
-      );
-    },
-    { dependencies: [itemSelector, reducedMotion, stagger, start], scope: scopeRef }
-  );
-
-  return scopeRef;
 }
 
 export function useMagnetic<T extends HTMLElement = HTMLElement>(

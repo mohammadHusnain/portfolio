@@ -1,11 +1,6 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useReducedMotion } from "@/lib/useReducedMotion";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { useEffect } from "react";
 
 type Rgb = [number, number, number];
 
@@ -195,28 +190,47 @@ function getStops(progress: number) {
   };
 }
 
+function lerp(from: number, to: number, progress: number) {
+  return from + (to - from) * progress;
+}
+
 function mixRgb(from: Rgb, to: Rgb, progress: number) {
   return from
-    .map((channel, index) =>
-      Math.round(gsap.utils.interpolate(channel, to[index] ?? channel, progress))
-    )
+    .map((channel, index) => Math.round(lerp(channel, to[index] ?? channel, progress)))
     .join(" ");
+}
+
+function hexToRgb(hex: string): Rgb {
+  const value = parseInt(hex.replace("#", ""), 16);
+
+  return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
+}
+
+function mixColor(from: string, to: string, progress: number) {
+  const fromRgb = hexToRgb(from);
+  const toRgb = hexToRgb(to);
+
+  return `rgb(${fromRgb.map((channel, index) => Math.round(lerp(channel, toRgb[index] ?? channel, progress))).join(" ")})`;
 }
 
 function setJourneyProgress(progress: number) {
   const root = document.documentElement;
   const { from, localProgress, to } = getStops(progress);
-  const mixColor = (start: string, end: string) =>
-    gsap.utils.interpolate(start, end, localProgress);
   const mixNumber = (start: number, end: number) =>
-    gsap.utils.interpolate(start, end, localProgress).toFixed(3);
+    lerp(start, end, localProgress).toFixed(3);
 
   root.style.setProperty(
     "--space-gradient-start",
-    mixColor(from.start, to.start)
+    mixColor(from.start, to.start, localProgress)
   );
-  root.style.setProperty("--space-gradient-mid", mixColor(from.mid, to.mid));
-  root.style.setProperty("--space-gradient-end", mixColor(from.end, to.end));
+  root.style.setProperty(
+    "--space-gradient-mid",
+    mixColor(from.mid, to.mid, localProgress)
+  );
+  root.style.setProperty(
+    "--space-gradient-end",
+    mixColor(from.end, to.end, localProgress)
+  );
   root.style.setProperty(
     "--space-stars-opacity",
     mixNumber(from.starOpacity, to.starOpacity)
@@ -264,27 +278,36 @@ function setJourneyProgress(progress: number) {
 }
 
 export function SpaceJourneyBackground() {
-  const reducedMotion = useReducedMotion();
+  useEffect(() => {
+    let frameId = 0;
 
-  useGSAP(
-    () => {
-      setJourneyProgress(0);
+    function update() {
+      frameId = 0;
+      const maxScroll = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        1
+      );
+      setJourneyProgress(window.scrollY / maxScroll);
+    }
 
-      const trigger = ScrollTrigger.create({
-        end: () => Math.max(ScrollTrigger.maxScroll(window), 1),
-        invalidateOnRefresh: true,
-        onRefresh: (self) => setJourneyProgress(self.progress),
-        onUpdate: (self) => setJourneyProgress(self.progress),
-        scrub: reducedMotion ? false : 0.65,
-        start: 0,
-      });
+    function queueUpdate() {
+      if (frameId) {
+        return;
+      }
 
-      return () => {
-        trigger.kill();
-      };
-    },
-    { dependencies: [reducedMotion] }
-  );
+      frameId = window.requestAnimationFrame(update);
+    }
+
+    update();
+    window.addEventListener("scroll", queueUpdate, { passive: true });
+    window.addEventListener("resize", queueUpdate);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener("scroll", queueUpdate);
+      window.removeEventListener("resize", queueUpdate);
+    };
+  }, []);
 
   return (
     <div aria-hidden="true" className="space-background">

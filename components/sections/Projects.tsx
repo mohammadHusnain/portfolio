@@ -11,7 +11,7 @@ import {
 } from "@/components/space/CelestialDecor";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { projects } from "@/data/projects";
-import { useCountUp, useScrollReveal } from "@/lib/motion";
+import { useCountUp } from "@/lib/motion";
 
 function getClosestCardIndex(container: HTMLDivElement) {
   const cards = Array.from(
@@ -72,7 +72,6 @@ function ProjectsShippedCounter() {
 }
 
 export function Projects() {
-  const sectionRef = useScrollReveal<HTMLElement>();
   const carouselRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -122,7 +121,6 @@ export function Projects() {
       className="section-pad scroll-mt-18"
       data-section="projects"
       id="projects"
-      ref={sectionRef}
     >
       <div className="celestial-layer">
         <Starfield className="opacity-25" />
@@ -143,12 +141,12 @@ export function Projects() {
 
       <div className="portfolio-container relative z-10">
         <div className="mx-auto max-w-3xl text-center" data-reveal-item>
-          <p className="section-kicker">SELECTED WORK</p>
+          <p className="section-kicker">MORE PROJECTS</p>
           <SplitHeading
             accent="Projects"
             accentStyle="gradient-amber-white"
             className="mx-auto"
-            lead="Selected"
+            lead="More"
           />
           <ProjectsShippedCounter />
         </div>

@@ -15,7 +15,6 @@ import { SplitHeading } from "@/components/ui/SplitHeading";
 import { profile } from "@/data/profile";
 import { contactSchema } from "@/lib/contactSchema";
 import type { ContactFormInput } from "@/lib/contactSchema";
-import { useScrollReveal } from "@/lib/motion";
 
 const contactFields = ["name", "email", "message"] as const;
 
@@ -40,10 +39,6 @@ function getFirstError(errors: string[] | undefined): string | undefined {
 }
 
 export function Contact() {
-  const sectionRef = useScrollReveal<HTMLElement>({
-    itemSelector: "[data-reveal-item]",
-    stagger: 0.08,
-  });
   const [form, setForm] = useState<ContactFormInput>(initialFormState);
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
@@ -141,7 +136,6 @@ export function Contact() {
       className="section-pad scroll-mt-18"
       data-section="contact"
       id="contact"
-      ref={sectionRef}
     >
       <div className="celestial-layer">
         <PaperPlane

@@ -3,12 +3,8 @@
 import { BookOpen, GraduationCap, MapPin } from "lucide-react";
 import { RingedPlanet } from "@/components/space/CelestialDecor";
 import { education } from "@/data/education";
-import { useScrollReveal } from "@/lib/motion";
 
 export function Education() {
-  const sectionRef = useScrollReveal<HTMLElement>({
-    itemSelector: "[data-reveal-item]",
-  });
   const item = education[0];
 
   if (!item) {
@@ -20,7 +16,6 @@ export function Education() {
       className="section-pad scroll-mt-18"
       data-section="education"
       id="education"
-      ref={sectionRef}
     >
       <div className="celestial-layer">
         <RingedPlanet
