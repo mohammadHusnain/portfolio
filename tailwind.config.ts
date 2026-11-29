@@ -34,7 +34,7 @@ const config: Config = {
         normal: "400",
         medium: "500",
         semibold: "600",
-        bold: "800",
+        bold: "700",
         extrabold: "800",
       },
       fontSize: {

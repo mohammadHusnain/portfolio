@@ -1,4 +1,3 @@
-export type { Certification } from "./certification";
 export type { Education } from "./education";
 export type { Experience } from "./experience";
 export type {

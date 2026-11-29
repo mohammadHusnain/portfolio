@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
 interface ReducedMotionProviderProps {
@@ -29,10 +29,8 @@ export function ReducedMotionProvider({
     };
   }, []);
 
-  const value = useMemo(() => prefersReducedMotion, [prefersReducedMotion]);
-
   return (
-    <ReducedMotionContext.Provider value={value}>
+    <ReducedMotionContext.Provider value={prefersReducedMotion}>
       {children}
     </ReducedMotionContext.Provider>
   );

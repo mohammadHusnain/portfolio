@@ -2,15 +2,7 @@
 
 import type { ChangeEvent, FormEvent } from "react";
 import { useState } from "react";
-import { AnimatePresence, motion, useAnimationControls } from "framer-motion";
 import { Check, Loader2, Mail, Send } from "lucide-react";
-import {
-  Bird,
-  PaperPlane,
-  RingedPlanet,
-  SpherePlanet,
-} from "@/components/space/CelestialDecor";
-import { Magnetic } from "@/components/ui/Magnetic";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { profile } from "@/data/profile";
 import { contactSchema } from "@/lib/contactSchema";
@@ -43,7 +35,6 @@ export function Contact() {
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [statusMessage, setStatusMessage] = useState("");
-  const shakeControls = useAnimationControls();
 
   function handleChange(
     event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -54,14 +45,8 @@ export function Contact() {
       return;
     }
 
-    setForm((current) => ({
-      ...current,
-      [field]: event.target.value,
-    }));
-    setErrors((current) => ({
-      ...current,
-      [field]: undefined,
-    }));
+    setForm((current) => ({ ...current, [field]: event.target.value }));
+    setErrors((current) => ({ ...current, [field]: undefined }));
     setSubmitState("idle");
     setStatusMessage("");
   }
@@ -81,7 +66,6 @@ export function Contact() {
       });
       setSubmitState("error");
       setStatusMessage("Please fix the highlighted fields.");
-      void shakeControls.start({ x: [0, -8, 8, -5, 5, 0] });
       return;
     }
 
@@ -92,9 +76,7 @@ export function Contact() {
     try {
       const response = await fetch("/api/contact", {
         body: JSON.stringify(validation.data),
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         method: "POST",
       });
       const payload = (await response.json()) as {
@@ -110,7 +92,6 @@ export function Contact() {
         });
         setSubmitState("error");
         setStatusMessage(payload.message ?? "Message could not be sent.");
-        void shakeControls.start({ x: [0, -8, 8, -5, 5, 0] });
         return;
       }
 
@@ -120,7 +101,6 @@ export function Contact() {
     } catch {
       setSubmitState("error");
       setStatusMessage("Network error. Please email me directly.");
-      void shakeControls.start({ x: [0, -8, 8, -5, 5, 0] });
     }
   }
 
@@ -137,28 +117,6 @@ export function Contact() {
       data-section="contact"
       id="contact"
     >
-      <div className="celestial-layer">
-        <PaperPlane
-          className="celestial-hide-mobile"
-          opacity={0.36}
-          position={{ right: "18vw", top: "7%" }}
-        />
-        <RingedPlanet
-          className="celestial-hide-mobile"
-          opacity={0.34}
-          position={{ right: "-5.5rem", top: "4%" }}
-          size={190}
-          tilt={-15}
-        />
-        <SpherePlanet
-          className="celestial-hide-mobile"
-          opacity={0.32}
-          position={{ right: "9vw", top: "25%" }}
-          size={96}
-        />
-        <Bird opacity={0.36} position={{ right: "34vw", top: "12%" }} />
-      </div>
-
       <div className="portfolio-container relative z-10">
         <div className="mx-auto max-w-4xl text-center" data-reveal-item>
           <p className="section-kicker">CONTACT</p>
@@ -173,15 +131,12 @@ export function Contact() {
           </div>
         </div>
 
-        <motion.form
-          animate={shakeControls}
+        <form
           className="contact-panel glass-panel glass-dusk relative mx-auto mt-10 max-w-4xl overflow-hidden p-4 sm:mt-12 sm:p-7 lg:p-9"
           data-reveal-item
           noValidate
           onSubmit={handleSubmit}
-          transition={{ duration: 0.42 }}
         >
-          <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-cyan-200/10 blur-3xl" />
           <div className="relative z-10 grid gap-5">
             <div className="grid gap-5 md:grid-cols-2">
               <label className="contact-field relative block">
@@ -196,18 +151,11 @@ export function Contact() {
                   value={form.name}
                 />
                 <span className={labelClassName}>Your Name</span>
-                <AnimatePresence>
-                  {errors.name ? (
-                    <motion.span
-                      animate={{ opacity: 1, y: 0 }}
-                      className="mt-2 block text-small normal-case text-coral"
-                      exit={{ opacity: 0, y: -6 }}
-                      initial={{ opacity: 0, y: -6 }}
-                    >
-                      {errors.name}
-                    </motion.span>
-                  ) : null}
-                </AnimatePresence>
+                {errors.name ? (
+                  <span className="mt-2 block text-small normal-case text-coral">
+                    {errors.name}
+                  </span>
+                ) : null}
               </label>
 
               <label className="contact-field relative block">
@@ -223,18 +171,11 @@ export function Contact() {
                   value={form.email}
                 />
                 <span className={labelClassName}>Your Email</span>
-                <AnimatePresence>
-                  {errors.email ? (
-                    <motion.span
-                      animate={{ opacity: 1, y: 0 }}
-                      className="mt-2 block text-small normal-case text-coral"
-                      exit={{ opacity: 0, y: -6 }}
-                      initial={{ opacity: 0, y: -6 }}
-                    >
-                      {errors.email}
-                    </motion.span>
-                  ) : null}
-                </AnimatePresence>
+                {errors.email ? (
+                  <span className="mt-2 block text-small normal-case text-coral">
+                    {errors.email}
+                  </span>
+                ) : null}
               </label>
             </div>
 
@@ -250,102 +191,48 @@ export function Contact() {
                 value={form.message}
               />
               <span className={labelClassName}>Your Message</span>
-              <AnimatePresence>
-                {errors.message ? (
-                  <motion.span
-                    animate={{ opacity: 1, y: 0 }}
-                    className="mt-2 block text-small normal-case text-coral"
-                    exit={{ opacity: 0, y: -6 }}
-                    initial={{ opacity: 0, y: -6 }}
-                  >
-                    {errors.message}
-                  </motion.span>
-                ) : null}
-              </AnimatePresence>
+              {errors.message ? (
+                <span className="mt-2 block text-small normal-case text-coral">
+                  {errors.message}
+                </span>
+              ) : null}
             </label>
 
-            <Magnetic className="contact-field w-full" strength={14}>
-              <button
-                className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full border border-cyan-200/45 bg-slate-950/70 px-5 py-4 text-small font-bold uppercase text-white shadow-[0_0_34px_rgba(103,232,249,0.16),inset_0_1px_0_rgba(255,255,255,0.12)] transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-cyan-100 hover:shadow-[0_0_48px_rgba(103,232,249,0.25),inset_0_1px_0_rgba(255,255,255,0.16)] focus-ring disabled:pointer-events-none disabled:opacity-60 sm:px-6"
-                data-cursor="hover"
-                disabled={isSubmitting}
-                type="submit"
-              >
-                {isSubmitting ? (
-                  <Loader2
-                    aria-hidden="true"
-                    className="h-4 w-4 animate-spin"
-                  />
-                ) : submitState === "success" ? (
-                  <Check aria-hidden="true" className="h-4 w-4" />
-                ) : (
-                  <Send aria-hidden="true" className="h-4 w-4" />
-                )}
-                {isSubmitting
-                  ? "Sending"
-                  : submitState === "success"
-                    ? "Sent"
-                    : "Send Message"}
-              </button>
-            </Magnetic>
+            <button
+              className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full border border-cyan-200/45 bg-slate-950/70 px-5 py-4 text-small font-bold uppercase text-white shadow-[0_0_34px_rgba(103,232,249,0.16),inset_0_1px_0_rgba(255,255,255,0.12)] transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-cyan-100 hover:shadow-[0_0_48px_rgba(103,232,249,0.25),inset_0_1px_0_rgba(255,255,255,0.16)] focus-ring disabled:pointer-events-none disabled:opacity-60 sm:px-6"
+              data-cursor="hover"
+              disabled={isSubmitting}
+              type="submit"
+            >
+              {isSubmitting ? (
+                <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
+              ) : submitState === "success" ? (
+                <Check aria-hidden="true" className="h-4 w-4" />
+              ) : (
+                <Send aria-hidden="true" className="h-4 w-4" />
+              )}
+              {isSubmitting
+                ? "Sending"
+                : submitState === "success"
+                  ? "Sent"
+                  : "Send Message"}
+            </button>
           </div>
 
-          <AnimatePresence mode="wait">
-            {statusMessage ? (
-              <motion.div
-                animate={{ opacity: 1, y: 0 }}
-                className="relative z-10 mt-5 flex items-start gap-3 text-small text-muted"
-                exit={{ opacity: 0, y: -8 }}
-                initial={{ opacity: 0, y: 8 }}
-                key={submitState}
+          {statusMessage ? (
+            <div className="relative z-10 mt-5 text-small">
+              <span
+                className={
+                  submitState === "success" ? "text-aqua" : "text-coral"
+                }
               >
-                {submitState === "success" ? (
-                  <motion.svg
-                    aria-hidden="true"
-                    className="h-6 w-6 text-aqua"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <motion.path
-                      d="M5 13l4 4L19 7"
-                      stroke="currentColor"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2.4"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 0.48, ease: "easeOut" }}
-                    />
-                  </motion.svg>
-                ) : null}
-                <span
-                  className={
-                    submitState === "success" ? "text-aqua" : "text-coral"
-                  }
-                >
-                  {statusMessage}
-                </span>
-              </motion.div>
-            ) : null}
-          </AnimatePresence>
-        </motion.form>
+                {statusMessage}
+              </span>
+            </div>
+          ) : null}
+        </form>
 
-        <div className="relative mt-10 h-24 sm:mt-14 sm:h-40" data-reveal-item>
-          <RingedPlanet
-            className="celestial-hide-mobile"
-            opacity={0.38}
-            position={{ left: "-4rem", top: "-1rem" }}
-            size={180}
-            tilt={14}
-          />
-          <PaperPlane
-            className="celestial-hide-mobile"
-            opacity={0.34}
-            position={{ right: "10%", top: "2rem" }}
-          />
-        </div>
-
-        <div className="glow-divider" data-reveal-item />
+        <div className="glow-divider mt-10 sm:mt-14" data-reveal-item />
       </div>
     </section>
   );

@@ -213,67 +213,34 @@ function mixColor(from: string, to: string, progress: number) {
   return `rgb(${fromRgb.map((channel, index) => Math.round(lerp(channel, toRgb[index] ?? channel, progress))).join(" ")})`;
 }
 
+let lastRoundedProgress = -1;
+
 function setJourneyProgress(progress: number) {
+  const rounded = Math.round(progress * 1000) / 1000;
+  if (rounded === lastRoundedProgress) return;
+  lastRoundedProgress = rounded;
+
   const root = document.documentElement;
   const { from, localProgress, to } = getStops(progress);
-  const mixNumber = (start: number, end: number) =>
+  const mixNum = (start: number, end: number) =>
     lerp(start, end, localProgress).toFixed(3);
 
-  root.style.setProperty(
-    "--space-gradient-start",
-    mixColor(from.start, to.start, localProgress)
-  );
-  root.style.setProperty(
-    "--space-gradient-mid",
-    mixColor(from.mid, to.mid, localProgress)
-  );
-  root.style.setProperty(
-    "--space-gradient-end",
-    mixColor(from.end, to.end, localProgress)
-  );
-  root.style.setProperty(
-    "--space-stars-opacity",
-    mixNumber(from.starOpacity, to.starOpacity)
-  );
-  root.style.setProperty(
-    "--space-sun-opacity",
-    mixNumber(from.sunOpacity, to.sunOpacity)
-  );
-  root.style.setProperty(
-    "--space-sun-scale",
-    mixNumber(from.sunScale, to.sunScale)
-  );
-  root.style.setProperty(
-    "--space-haze-opacity",
-    mixNumber(from.hazeOpacity, to.hazeOpacity)
-  );
-  root.style.setProperty(
-    "--color-background",
-    mixRgb(from.background, to.background, localProgress)
-  );
-  root.style.setProperty(
-    "--color-surface",
-    mixRgb(from.surface, to.surface, localProgress)
-  );
-  root.style.setProperty(
-    "--color-surface-hover",
-    mixRgb(from.surfaceHover, to.surfaceHover, localProgress)
-  );
-  root.style.setProperty(
-    "--color-foreground",
-    mixRgb(from.foreground, to.foreground, localProgress)
-  );
-  root.style.setProperty(
-    "--color-muted",
-    mixRgb(from.muted, to.muted, localProgress)
-  );
-  root.style.setProperty(
-    "--color-accent",
-    mixRgb(from.accent, to.accent, localProgress)
-  );
-  root.style.setProperty(
-    "--color-border",
-    mixRgb(from.border, to.border, localProgress)
+  root.setAttribute(
+    "style",
+    `--space-gradient-start:${mixColor(from.start, to.start, localProgress)};` +
+      `--space-gradient-mid:${mixColor(from.mid, to.mid, localProgress)};` +
+      `--space-gradient-end:${mixColor(from.end, to.end, localProgress)};` +
+      `--space-stars-opacity:${mixNum(from.starOpacity, to.starOpacity)};` +
+      `--space-sun-opacity:${mixNum(from.sunOpacity, to.sunOpacity)};` +
+      `--space-sun-scale:${mixNum(from.sunScale, to.sunScale)};` +
+      `--space-haze-opacity:${mixNum(from.hazeOpacity, to.hazeOpacity)};` +
+      `--color-background:${mixRgb(from.background, to.background, localProgress)};` +
+      `--color-surface:${mixRgb(from.surface, to.surface, localProgress)};` +
+      `--color-surface-hover:${mixRgb(from.surfaceHover, to.surfaceHover, localProgress)};` +
+      `--color-foreground:${mixRgb(from.foreground, to.foreground, localProgress)};` +
+      `--color-muted:${mixRgb(from.muted, to.muted, localProgress)};` +
+      `--color-accent:${mixRgb(from.accent, to.accent, localProgress)};` +
+      `--color-border:${mixRgb(from.border, to.border, localProgress)}`
   );
 }
 
@@ -300,7 +267,7 @@ export function SpaceJourneyBackground() {
 
     update();
     window.addEventListener("scroll", queueUpdate, { passive: true });
-    window.addEventListener("resize", queueUpdate);
+    window.addEventListener("resize", queueUpdate, { passive: true });
 
     return () => {
       window.cancelAnimationFrame(frameId);

@@ -4,11 +4,6 @@ import type { PanInfo } from "framer-motion";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ProjectCard } from "@/components/sections/ProjectCard";
-import {
-  RingedPlanet,
-  SpherePlanet,
-  Starfield,
-} from "@/components/space/CelestialDecor";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { projects } from "@/data/projects";
 import { useCountUp } from "@/lib/motion";
@@ -122,23 +117,6 @@ export function Projects() {
       data-section="projects"
       id="projects"
     >
-      <div className="celestial-layer">
-        <Starfield className="opacity-25" />
-        <RingedPlanet
-          className="celestial-hide-mobile"
-          opacity={0.36}
-          position={{ left: "-6rem", top: "8%" }}
-          size={210}
-          tilt={16}
-        />
-        <SpherePlanet
-          className="celestial-hide-mobile"
-          opacity={0.28}
-          position={{ right: "7vw", bottom: "8%" }}
-          size={96}
-        />
-      </div>
-
       <div className="portfolio-container relative z-10">
         <div className="mx-auto max-w-3xl text-center" data-reveal-item>
           <p className="section-kicker">MORE PROJECTS</p>

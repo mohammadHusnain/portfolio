@@ -32,15 +32,24 @@ export function Navbar() {
     .join("");
 
   useEffect(() => {
+    let frameId = 0;
+
     function updateScrolledState() {
+      frameId = 0;
       setHasScrolled(window.scrollY > 40);
     }
 
+    function queueScrollCheck() {
+      if (frameId) return;
+      frameId = requestAnimationFrame(updateScrolledState);
+    }
+
     updateScrolledState();
-    window.addEventListener("scroll", updateScrolledState, { passive: true });
+    window.addEventListener("scroll", queueScrollCheck, { passive: true });
 
     return () => {
-      window.removeEventListener("scroll", updateScrolledState);
+      cancelAnimationFrame(frameId);
+      window.removeEventListener("scroll", queueScrollCheck);
     };
   }, []);
 

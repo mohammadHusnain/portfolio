@@ -2,7 +2,6 @@ import { Bot, Building2, ExternalLink, MapPin } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
 import { SplitHeading } from "@/components/ui/SplitHeading";
-import { Starfield } from "@/components/space/CelestialDecor";
 import { buttonClassName } from "@/components/ui/Button";
 import { flagshipProjects } from "@/data/portfolio";
 import type { FlagshipProject } from "@/data/portfolio";
@@ -101,10 +100,6 @@ export function Portfolio() {
       data-section="portfolio"
       id="portfolio"
     >
-      <div className="celestial-layer">
-        <Starfield className="opacity-20" />
-      </div>
-
       <div className="portfolio-container relative z-10">
         <div className="mx-auto max-w-3xl text-center" data-reveal-item>
           <p className="section-kicker">PORTFOLIO</p>

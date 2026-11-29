@@ -4,13 +4,13 @@ import { useState } from "react";
 import { FileText, Mail, MapPin } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa6";
 import { SiGithub } from "react-icons/si";
-import { Magnetic } from "@/components/ui/Magnetic";
 import { profile } from "@/data/profile";
 
 const mapUrl =
   "https://www.openstreetmap.org/export/embed.html?bbox=74.295%2C31.455%2C74.43%2C31.585&layer=mapnik&marker=31.5204%2C74.3587";
 
-const mapParticles = Array.from({ length: 12 }, (_, index) => index);
+const linkClassName =
+  "inline-flex w-full items-center justify-center gap-2 rounded-control border border-border bg-background/35 px-4 py-3 text-small font-semibold uppercase text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:outline-none";
 
 export function LahoreMap() {
   const [markerHovered, setMarkerHovered] = useState(false);
@@ -22,22 +22,6 @@ export function LahoreMap() {
   return (
     <div className="contact-panel glass-panel glass-dusk topographic-panel mt-8 grid gap-6 p-5 sm:p-6 lg:grid-cols-[1fr_0.72fr]">
       <div className="relative min-h-[22rem] overflow-hidden rounded-panel border border-border/70 bg-background/40">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10"
-        >
-          {mapParticles.map((particle) => (
-            <span
-              className="map-particle absolute rounded-full bg-accent shadow-glow"
-              key={particle}
-              style={{
-                animationDelay: `${particle * 0.18}s`,
-                left: `${12 + ((particle * 23) % 76)}%`,
-                top: `${10 + ((particle * 31) % 78)}%`,
-              }}
-            />
-          ))}
-        </div>
         <iframe
           aria-label="Interactive map centered on Lahore, Pakistan"
           className="h-full min-h-[22rem] w-full border-0 opacity-80 contrast-125 grayscale invert transition-[filter,opacity] duration-700"
@@ -57,7 +41,6 @@ export function LahoreMap() {
           type="button"
         >
           <MapPin aria-hidden="true" className="h-5 w-5" />
-          <span className="absolute inset-0 rounded-full border border-accent/50 animate-ping" />
         </button>
         <div
           className={`absolute left-1/2 top-[calc(50%-4rem)] z-10 w-max max-w-[15rem] -translate-x-1/2 rounded-control border border-border bg-surface/90 px-4 py-2 text-center text-small font-semibold text-foreground shadow-glow backdrop-blur transition-all duration-300 ${
@@ -83,55 +66,26 @@ export function LahoreMap() {
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
-          <Magnetic>
-            <a
-              className="inline-flex w-full items-center justify-center gap-2 rounded-control border border-border bg-background/35 px-4 py-3 text-small font-semibold uppercase text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:outline-none"
-              data-cursor="hover"
-              href={`mailto:${profile.contact.email}`}
-            >
-              <Mail aria-hidden="true" className="h-4 w-4" />
-              Email
-            </a>
-          </Magnetic>
+          <a className={linkClassName} data-cursor="hover" href={`mailto:${profile.contact.email}`}>
+            <Mail aria-hidden="true" className="h-4 w-4" />
+            Email
+          </a>
           {gitHub ? (
-            <Magnetic>
-              <a
-                className="inline-flex w-full items-center justify-center gap-2 rounded-control border border-border bg-background/35 px-4 py-3 text-small font-semibold uppercase text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:outline-none"
-                data-cursor="hover"
-                href={gitHub.href}
-                rel="noreferrer"
-                target="_blank"
-              >
-                <SiGithub aria-hidden="true" className="h-4 w-4" />
-                GitHub
-              </a>
-            </Magnetic>
+            <a className={linkClassName} data-cursor="hover" href={gitHub.href} rel="noreferrer" target="_blank">
+              <SiGithub aria-hidden="true" className="h-4 w-4" />
+              GitHub
+            </a>
           ) : null}
           {linkedIn ? (
-            <Magnetic>
-              <a
-                className="inline-flex w-full items-center justify-center gap-2 rounded-control border border-border bg-background/35 px-4 py-3 text-small font-semibold uppercase text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:outline-none"
-                data-cursor="hover"
-                href={linkedIn.href}
-                rel="noreferrer"
-                target="_blank"
-              >
-                <FaLinkedin aria-hidden="true" className="h-4 w-4" />
-                LinkedIn
-              </a>
-            </Magnetic>
-          ) : null}
-          <Magnetic>
-            <a
-              className="inline-flex w-full items-center justify-center gap-2 rounded-control border border-border bg-background/35 px-4 py-3 text-small font-semibold uppercase text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:outline-none"
-              data-cursor="hover"
-              href="/resume.pdf"
-              target="_blank"
-            >
-              <FileText aria-hidden="true" className="h-4 w-4" />
-              Resume
+            <a className={linkClassName} data-cursor="hover" href={linkedIn.href} rel="noreferrer" target="_blank">
+              <FaLinkedin aria-hidden="true" className="h-4 w-4" />
+              LinkedIn
             </a>
-          </Magnetic>
+          ) : null}
+          <a className={linkClassName} data-cursor="hover" href="/resume.pdf" target="_blank">
+            <FileText aria-hidden="true" className="h-4 w-4" />
+            Resume
+          </a>
         </div>
       </div>
     </div>

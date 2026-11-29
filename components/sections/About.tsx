@@ -1,13 +1,8 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { BriefcaseBusiness, Code2, FolderKanban } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { PlanetarySystem } from "@/components/space/PlanetarySystem";
-import {
-  CrescentMoon,
-  RingedPlanet,
-  Starfield,
-} from "@/components/space/CelestialDecor";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { experience } from "@/data/experience";
 import { profile } from "@/data/profile";
@@ -23,11 +18,31 @@ interface AboutStat {
 }
 
 function AboutStatCard({ stat }: { stat: AboutStat }) {
-  const value = useCountUp(stat.value, 1200);
+  const cardRef = useRef<HTMLElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const value = useCountUp(isVisible ? stat.value : 0, 1200);
   const Icon = stat.icon;
 
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.4 }
+    );
+
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <article className="glass-panel glass-cool p-4 sm:p-5" data-reveal-item>
+    <article className="glass-panel glass-cool p-4 sm:p-5" data-reveal-item ref={cardRef}>
       <div className="flex items-center gap-3">
         <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-accent/10 text-accent shadow-inset">
           <Icon aria-hidden={true} className="h-5 w-5" />
@@ -68,25 +83,8 @@ export function About() {
 
   return (
     <section className="section-pad scroll-mt-18" data-section="about" id="about">
-      <div className="celestial-layer">
-        <Starfield />
-        <CrescentMoon
-          className="opacity-70"
-          position={{ right: "-1.75rem", top: "5%" }}
-        />
-        <RingedPlanet
-          className="celestial-hide-mobile"
-          opacity={0.32}
-          position={{ left: "-6rem", bottom: "7%" }}
-          size={210}
-          tilt={18}
-        />
-      </div>
-
-      <div className="portfolio-container relative z-10 grid gap-8 lg:grid-cols-[minmax(320px,0.86fr)_minmax(0,1fr)] lg:items-center">
-        <PlanetarySystem className="order-2 lg:order-1" />
-
-        <div className="order-1 lg:order-2" data-reveal-item>
+      <div className="portfolio-container relative z-10">
+        <div data-reveal-item>
           <p className="section-kicker">PROFILE</p>
           <SplitHeading
             accent="building end-to-end web applications."

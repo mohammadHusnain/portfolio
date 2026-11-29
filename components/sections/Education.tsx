@@ -1,7 +1,4 @@
-"use client";
-
 import { BookOpen, GraduationCap, MapPin } from "lucide-react";
-import { RingedPlanet } from "@/components/space/CelestialDecor";
 import { education } from "@/data/education";
 
 export function Education() {
@@ -17,16 +14,6 @@ export function Education() {
       data-section="education"
       id="education"
     >
-      <div className="celestial-layer">
-        <RingedPlanet
-          className="celestial-hide-mobile"
-          opacity={0.46}
-          position={{ right: "-6.5rem", top: "18%" }}
-          size={235}
-          tilt={-14}
-        />
-      </div>
-
       <div className="portfolio-container relative z-10">
         <article
           className="glass-panel glass-warm relative overflow-hidden p-5 sm:p-8 lg:p-10"

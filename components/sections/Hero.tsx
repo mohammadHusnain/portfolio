@@ -2,16 +2,8 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Download, Eye } from "lucide-react";
-import {
-  Bird,
-  CrescentMoon,
-  PaperPlane,
-  RingedPlanet,
-  SpherePlanet,
-  Starfield,
-} from "@/components/space/CelestialDecor";
+import { CrescentMoon, Starfield } from "@/components/space/CelestialDecor";
 import { ProfilePhoto } from "@/components/sections/ProfilePhoto";
-import { Magnetic } from "@/components/ui/Magnetic";
 import { profile } from "@/data/profile";
 import { useRotatingWord } from "@/lib/motion";
 
@@ -52,11 +44,6 @@ function RotatingTagline({ phrases }: { phrases: string[] }) {
           </motion.span>
         </AnimatePresence>
       </span>
-      <PaperPlane
-        className="hidden sm:block"
-        opacity={0.34}
-        position={{ right: "-2.5rem", top: "-1.45rem" }}
-      />
     </div>
   );
 }
@@ -70,43 +57,7 @@ export function Hero() {
     >
       <div className="celestial-layer">
         <Starfield />
-        <div
-          aria-hidden="true"
-          className="absolute left-[10%] top-[18%] h-52 w-52 rounded-full bg-cyan-300/10 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute bottom-[12%] right-[18%] h-72 w-72 rounded-full bg-amber/10 blur-3xl"
-        />
         <CrescentMoon position={{ right: "8vw", top: "5rem" }} />
-        <RingedPlanet
-          opacity={0.34}
-          position={{ right: "-7.5rem", bottom: "9%" }}
-          size={230}
-          tilt={-16}
-        />
-        <SpherePlanet
-          className="celestial-hide-mobile"
-          opacity={0.42}
-          position={{ bottom: "11%", left: "-2.5rem" }}
-          size={118}
-        />
-        <Bird position={{ right: "22vw", top: "12rem" }} />
-        <Bird
-          className="celestial-hide-mobile blur-[0.4px]"
-          opacity={0.24}
-          position={{ left: "15vw", top: "22rem" }}
-        />
-        <PaperPlane
-          className="celestial-hide-mobile blur-[0.5px]"
-          opacity={0.18}
-          position={{ left: "4vw", top: "38%" }}
-        />
-        <PaperPlane
-          className="celestial-hide-mobile"
-          opacity={0.22}
-          position={{ right: "28vw", bottom: "18%" }}
-        />
       </div>
 
       <div className="portfolio-container relative z-10 grid items-center gap-8 pt-5 sm:gap-10 sm:pt-8 lg:min-h-[calc(100svh-9rem)] lg:grid-cols-[minmax(0,0.96fr)_minmax(300px,0.72fr)] lg:gap-12">
@@ -128,33 +79,28 @@ export function Hero() {
             {getLeadSummary(profile.summary)}
           </p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:mt-9 sm:flex-row">
-            <Magnetic className="w-full sm:w-fit" strength={10}>
-              <a
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white bg-white px-6 py-3 text-small font-bold uppercase text-[#071528] shadow-[0_18px_48px_rgba(255,255,255,0.2)] transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_22px_60px_rgba(255,255,255,0.28)] focus-ring sm:w-fit"
-                data-cursor="hover"
-                href="/resume.pdf"
-                target="_blank"
-              >
-                <Eye aria-hidden="true" className="h-4 w-4" />
-                View CV
-              </a>
-            </Magnetic>
-            <Magnetic className="w-full sm:w-fit" strength={10}>
-              <a
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/45 bg-white/10 px-6 py-3 text-small font-bold uppercase text-foreground shadow-inset backdrop-blur transition-[border-color,background-color,transform] hover:-translate-y-0.5 hover:border-amber/70 hover:bg-white/20 focus-ring sm:w-fit"
-                data-cursor="hover"
-                download
-                href="/resume.pdf"
-              >
-                <Download aria-hidden="true" className="h-4 w-4" />
-                Download CV
-              </a>
-            </Magnetic>
+            <a
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white bg-white px-6 py-3 text-small font-bold uppercase text-[#071528] shadow-[0_18px_48px_rgba(255,255,255,0.2)] transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_22px_60px_rgba(255,255,255,0.28)] focus-ring sm:w-fit"
+              data-cursor="hover"
+              href="/resume.pdf"
+              target="_blank"
+            >
+              <Eye aria-hidden="true" className="h-4 w-4" />
+              View CV
+            </a>
+            <a
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/45 bg-white/10 px-6 py-3 text-small font-bold uppercase text-foreground shadow-inset backdrop-blur transition-[border-color,background-color,transform] hover:-translate-y-0.5 hover:border-amber/70 hover:bg-white/20 focus-ring sm:w-fit"
+              data-cursor="hover"
+              download
+              href="/resume.pdf"
+            >
+              <Download aria-hidden="true" className="h-4 w-4" />
+              Download CV
+            </a>
           </div>
         </div>
 
         <div className="relative mx-auto w-full max-w-[18.5rem] sm:max-w-[24rem] lg:max-w-[29rem]">
-          <div className="absolute -inset-x-4 -inset-y-6 rounded-[2rem] bg-[radial-gradient(circle_at_50%_20%,rgba(255,255,255,0.14),transparent_36%),radial-gradient(circle_at_55%_70%,rgba(251,191,36,0.14),transparent_42%)] blur-2xl sm:-inset-x-8 sm:-inset-y-10" />
           <div className="glass-panel glass-cool relative overflow-visible rounded-panel p-3 sm:p-5">
             <ProfilePhoto
               className="max-w-[17rem] sm:max-w-[23rem]"

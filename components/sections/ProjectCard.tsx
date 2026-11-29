@@ -1,12 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { memo } from "react";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { SkillIcon } from "@/lib/getSkillIcon";
 import { getProjectTagIcon } from "@/lib/getProjectTagIcon";
-import { useTilt } from "@/lib/motion";
 import { cx } from "@/lib/utils";
 import type { Project } from "@/types";
 
@@ -48,22 +47,20 @@ function getLiveLink(project: Project) {
   );
 }
 
-export function ProjectCard({ active, index, project }: ProjectCardProps) {
-  const tilt = useTilt<HTMLElement>(5);
+export const ProjectCard = memo(function ProjectCard({ active, index, project }: ProjectCardProps) {
   const githubLink = getGitHubLink(project);
   const liveLink = getLiveLink(project);
   const accentClassName = getProjectAccent(project.id);
 
   return (
-    <motion.article
-      animate={{ opacity: active ? 1 : 0.58, scale: active ? 1 : 0.92 }}
+    <article
       aria-label={project.title}
-      className="project-card group relative min-h-[30rem] overflow-hidden rounded-panel border border-white/15 bg-slate-950/60 shadow-[0_26px_90px_rgba(0,0,0,0.35)] outline-none backdrop-blur-xl sm:min-h-[34rem]"
+      className={cx(
+        "project-card group relative min-h-[30rem] overflow-hidden rounded-panel border border-white/15 bg-slate-950/60 shadow-[0_26px_90px_rgba(0,0,0,0.35)] outline-none backdrop-blur-xl transition-[opacity,transform] duration-300 ease-out sm:min-h-[34rem]",
+        active ? "scale-100 opacity-100" : "scale-[0.92] opacity-[0.58]"
+      )}
       data-cursor="hover"
       data-reveal-item
-      {...tilt.bind}
-      style={tilt.style}
-      transition={{ duration: 0.28, ease: "easeOut" }}
     >
       <span
         aria-hidden="true"
@@ -81,7 +78,6 @@ export function ProjectCard({ active, index, project }: ProjectCardProps) {
           src={project.image}
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,7,19,0.04),rgba(2,7,19,0.8))]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_26%_18%,rgba(255,255,255,0.12),transparent_28%)] mix-blend-screen" />
         <div
           className={cx(
             "absolute left-5 top-5 z-10 rounded-full border px-3 py-1.5 text-small font-semibold",
@@ -154,6 +150,6 @@ export function ProjectCard({ active, index, project }: ProjectCardProps) {
           })}
         </div>
       </div>
-    </motion.article>
+    </article>
   );
-}
+});
