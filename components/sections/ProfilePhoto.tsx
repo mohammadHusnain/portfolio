@@ -34,7 +34,7 @@ export function ProfilePhoto({
   return (
     <div
       className={cx(
-        "relative mx-auto aspect-square w-full max-w-[27rem]",
+        "relative mx-auto aspect-[3/4] w-full max-w-[27rem]",
         className
       )}
       onMouseEnter={() => setIsHovered(true)}
@@ -97,7 +97,7 @@ export function ProfilePhoto({
           >
             <Image
               alt={`${profile.name} profile photo`}
-              className="h-full w-full object-cover brightness-[0.9] contrast-[1.05] saturate-[1.02]"
+              className="h-full w-full object-contain brightness-[0.9] contrast-[1.05] saturate-[1.02]"
               fill
               onError={() => setImageSrc(fallbackPhoto)}
               onLoad={() => setHasLoaded(true)}

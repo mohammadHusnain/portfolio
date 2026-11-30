@@ -57,7 +57,7 @@ export function Hero() {
     >
       <div className="celestial-layer">
         <Starfield />
-        <CrescentMoon position={{ right: "8vw", top: "5rem" }} />
+        <CrescentMoon position={{ right: "2vw", top: "3rem" }} />
       </div>
 
       <div className="portfolio-container relative z-10 grid items-center gap-8 pt-5 sm:gap-10 sm:pt-8 lg:min-h-[calc(100svh-9rem)] lg:grid-cols-[minmax(0,0.96fr)_minmax(300px,0.72fr)] lg:gap-12">
