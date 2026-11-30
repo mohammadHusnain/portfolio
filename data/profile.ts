@@ -4,7 +4,7 @@ export const profile: Profile = {
   name: "Muhammad Husnain",
   title:
     "Product Engineer & Full-Stack Developer | React · Next.js · Node.js · AWS",
-  photo: "/images/profile/husnain-hd.png",
+  photo: "/husnain-profile.jpg",
   summary:
     "Product-minded Full Stack Engineer with 2+ years of professional experience shipping web platforms end-to-end — from product discovery and architecture through deployment and iteration. I bridge the gap between what users need and what the codebase delivers, working across React, Next.js, Node.js, and AWS to build systems that scale under real traffic and real deadlines.",
   aboutSummary:
