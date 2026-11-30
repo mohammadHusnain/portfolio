@@ -11,6 +11,138 @@ const amberBlur =
 
 export const projects: Project[] = [
   {
+    id: "dispatchtrack",
+    title: "DISPATCHTRACK",
+    slug: "dispatchtrack",
+    summary: "AI-Powered Last-Mile Delivery & Logistics Platform",
+    role: "Full Stack SaaS Engineer",
+    description:
+      "An enterprise SaaS platform for last-mile delivery optimization — AI-driven route planning, real-time fleet tracking via Google Maps API, automated customer notifications, proof of delivery, and mobile driver apps. Built with Node.js, React, PostgreSQL, and deployed with AWS CodeDeploy.",
+    highlights: [
+      "Built real-time fleet tracking with Google Maps API and automated route optimization reducing delivery costs and improving ETA accuracy.",
+    ],
+    year: null,
+    technologies: [
+      "React",
+      "Node.js",
+      "AWS CodeDeploy",
+      "PostgreSQL",
+      "Google Maps API",
+    ],
+    links: [
+      {
+        label: "Live Preview",
+        href: "https://dispatchtrack.com",
+      },
+    ],
+    liveUrl: "https://dispatchtrack.com",
+    featured: true,
+    image: "/projects/dispatchtrack.webp",
+    imageAlt: "DispatchTrack logistics dashboard with route map and delivery updates",
+    imageQuery: "logistics delivery tracking dashboard map",
+    blurDataURL: cyanBlur,
+    media: [],
+  },
+  {
+    id: "openmrs",
+    title: "OPENMRS",
+    slug: "openmrs",
+    summary: "Open-Source Medical Record System",
+    role: "Full Stack SaaS Engineer",
+    description:
+      "An open-source Java EMR platform for managing patient records, clinical workflows, and healthcare data exchange. Developed backend services, REST/FHIR APIs, HL7 messaging, optimized schemas, implemented role-based security, and deployed scalable, modular EMR environments.",
+    highlights: [
+      "Developed REST/FHIR APIs and HL7 messaging for interoperable healthcare data exchange with role-based security across modular EMR environments.",
+    ],
+    year: null,
+    technologies: [
+      "React",
+      "NestJS",
+      "MySQL",
+      "Docker",
+      "JavaScript",
+    ],
+    links: [
+      {
+        label: "Live Preview",
+        href: "https://openmrs.org",
+      },
+    ],
+    liveUrl: "https://openmrs.org",
+    featured: true,
+    image: "/projects/openmrs.webp",
+    imageAlt: "OpenMRS healthcare dashboard with patient stats and clinical analytics",
+    imageQuery: "healthcare emr dashboard patient records",
+    blurDataURL: cyanBlur,
+    media: [],
+  },
+  {
+    id: "civicrm",
+    title: "CIVICRM",
+    slug: "civicrm",
+    summary: "Constituent Relationship Management Platform",
+    role: "Founding Engineer",
+    description:
+      "An open-source CRM for non-profits and membership organizations to manage contacts, fundraising, events, and communications. Configured CMS setups with WordPress and Drupal, customized data models, integrated APIs, and optimized databases for scalable CRM operations.",
+    highlights: [
+      "Configured CMS integrations, customized data models, and optimized MySQL databases for scalable, reliable non-profit CRM operations.",
+    ],
+    year: null,
+    technologies: [
+      "JavaScript",
+      "PHP",
+      "MySQL",
+      "Docker",
+      "WordPress",
+    ],
+    links: [
+      {
+        label: "Live Preview",
+        href: "https://civicrm.org",
+      },
+    ],
+    liveUrl: "https://civicrm.org",
+    featured: true,
+    image: "/projects/civicrm.webp",
+    imageAlt: "CiviCRM donor management and event management dashboard",
+    imageQuery: "crm nonprofit donor management dashboard",
+    blurDataURL: amberBlur,
+    media: [],
+  },
+  {
+    id: "fleep",
+    title: "FLEEP",
+    slug: "fleep",
+    summary: "Unified Team Messaging & Collaboration Platform",
+    role: "Founding Engineer",
+    description:
+      "A cloud-based SaaS platform combining real-time chat, file sharing, task management, and email integration in a single workspace. Developed real-time messaging with WebSockets, responsive UI, database schemas, and containerized deployments.",
+    highlights: [
+      "Built real-time messaging with WebSockets, task management, file sharing, and email integration in a secure, scalable containerized platform.",
+    ],
+    year: null,
+    technologies: [
+      "Node.js",
+      "Next.js",
+      "PostgreSQL",
+      "WebSockets",
+      "Docker",
+    ],
+    links: [
+      {
+        label: "Live Preview",
+        href: "https://fleep.io",
+      },
+    ],
+    liveUrl: "https://fleep.io",
+    featured: true,
+    image: "/projects/fleep.webp",
+    imageAlt: "Fleep team messaging platform with chat, tasks, and file browser",
+    imageQuery: "team messaging collaboration platform chat",
+    blurDataURL: cyanBlur,
+    media: [],
+  },
+  {
     id: "intellihire",
     title: "INTELLIHIRE",
     slug: "intellihire",

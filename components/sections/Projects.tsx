@@ -56,7 +56,7 @@ function ProjectsShippedCounter() {
 
   return (
     <div className="mx-auto mt-8 text-center" data-reveal-item ref={counterRef}>
-      <p className="bg-[linear-gradient(90deg,#67e8f9,#fbbf24,#ffffff)] bg-clip-text font-display text-h2 font-bold leading-none text-transparent drop-shadow-[0_0_22px_rgba(251,191,36,0.2)]">
+      <p className="bg-[linear-gradient(90deg,#E8DCC8,#701F35,#ffffff)] bg-clip-text font-display text-h2 font-bold leading-none text-transparent drop-shadow-[0_0_22px_rgba(232,220,200,0.2)]">
         {count}+
       </p>
       <p className="mt-2 text-small font-bold uppercase text-muted">
@@ -119,12 +119,12 @@ export function Projects() {
     >
       <div className="portfolio-container relative z-10">
         <div className="mx-auto max-w-3xl text-center" data-reveal-item>
-          <p className="section-kicker">MORE PROJECTS</p>
+          <p className="section-kicker">SIDE PROJECTS</p>
           <SplitHeading
-            accent="Projects"
+            accent="Builds"
             accentStyle="gradient-amber-white"
             className="mx-auto"
-            lead="More"
+            lead="Independent"
           />
           <ProjectsShippedCounter />
         </div>

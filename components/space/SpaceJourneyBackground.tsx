@@ -216,7 +216,7 @@ function mixColor(from: string, to: string, progress: number) {
 let lastRoundedProgress = -1;
 
 function setJourneyProgress(progress: number) {
-  const rounded = Math.round(progress * 1000) / 1000;
+  const rounded = Math.round(progress * 500) / 500;
   if (rounded === lastRoundedProgress) return;
   lastRoundedProgress = rounded;
 
@@ -225,23 +225,21 @@ function setJourneyProgress(progress: number) {
   const mixNum = (start: number, end: number) =>
     lerp(start, end, localProgress).toFixed(3);
 
-  root.setAttribute(
-    "style",
-    `--space-gradient-start:${mixColor(from.start, to.start, localProgress)};` +
-      `--space-gradient-mid:${mixColor(from.mid, to.mid, localProgress)};` +
-      `--space-gradient-end:${mixColor(from.end, to.end, localProgress)};` +
-      `--space-stars-opacity:${mixNum(from.starOpacity, to.starOpacity)};` +
-      `--space-sun-opacity:${mixNum(from.sunOpacity, to.sunOpacity)};` +
-      `--space-sun-scale:${mixNum(from.sunScale, to.sunScale)};` +
-      `--space-haze-opacity:${mixNum(from.hazeOpacity, to.hazeOpacity)};` +
-      `--color-background:${mixRgb(from.background, to.background, localProgress)};` +
-      `--color-surface:${mixRgb(from.surface, to.surface, localProgress)};` +
-      `--color-surface-hover:${mixRgb(from.surfaceHover, to.surfaceHover, localProgress)};` +
-      `--color-foreground:${mixRgb(from.foreground, to.foreground, localProgress)};` +
-      `--color-muted:${mixRgb(from.muted, to.muted, localProgress)};` +
-      `--color-accent:${mixRgb(from.accent, to.accent, localProgress)};` +
-      `--color-border:${mixRgb(from.border, to.border, localProgress)}`
-  );
+  const s = root.style;
+  s.setProperty("--space-gradient-start", mixColor(from.start, to.start, localProgress));
+  s.setProperty("--space-gradient-mid", mixColor(from.mid, to.mid, localProgress));
+  s.setProperty("--space-gradient-end", mixColor(from.end, to.end, localProgress));
+  s.setProperty("--space-stars-opacity", mixNum(from.starOpacity, to.starOpacity));
+  s.setProperty("--space-sun-opacity", mixNum(from.sunOpacity, to.sunOpacity));
+  s.setProperty("--space-sun-scale", mixNum(from.sunScale, to.sunScale));
+  s.setProperty("--space-haze-opacity", mixNum(from.hazeOpacity, to.hazeOpacity));
+  s.setProperty("--color-background", mixRgb(from.background, to.background, localProgress));
+  s.setProperty("--color-surface", mixRgb(from.surface, to.surface, localProgress));
+  s.setProperty("--color-surface-hover", mixRgb(from.surfaceHover, to.surfaceHover, localProgress));
+  s.setProperty("--color-foreground", mixRgb(from.foreground, to.foreground, localProgress));
+  s.setProperty("--color-muted", mixRgb(from.muted, to.muted, localProgress));
+  s.setProperty("--color-accent", mixRgb(from.accent, to.accent, localProgress));
+  s.setProperty("--color-border", mixRgb(from.border, to.border, localProgress));
 }
 
 export function SpaceJourneyBackground() {

@@ -16,10 +16,14 @@ interface ProjectCardProps {
 }
 
 const projectAccentClasses: Record<string, string> = {
-  intellihire: "text-sky-300 border-sky-300/45 bg-sky-300/10",
-  rideora: "text-orange-300 border-orange-300/45 bg-orange-300/10",
-  skillswap: "text-emerald-300 border-emerald-300/45 bg-emerald-300/10",
-  societrix: "text-amber border-amber/45 bg-amber/10",
+  dispatchtrack: "text-emerald-300 border-emerald-400/35 bg-emerald-400/10",
+  openmrs: "text-blue-300 border-blue-400/35 bg-blue-400/10",
+  civicrm: "text-teal-300 border-teal-400/35 bg-teal-400/10",
+  fleep: "text-blue-300 border-blue-400/35 bg-blue-400/10",
+  intellihire: "text-beige/80 border-beige/35 bg-beige/10",
+  rideora: "text-beige border-beige/35 bg-beige/10",
+  skillswap: "text-beige/70 border-beige/30 bg-beige/10",
+  societrix: "text-beige border-beige/45 bg-beige/10",
 };
 
 function getProjectAccent(projectId: string) {
@@ -56,7 +60,7 @@ export const ProjectCard = memo(function ProjectCard({ active, index, project }:
     <article
       aria-label={project.title}
       className={cx(
-        "project-card group relative min-h-[30rem] overflow-hidden rounded-panel border border-white/15 bg-slate-950/60 shadow-[0_26px_90px_rgba(0,0,0,0.35)] outline-none backdrop-blur-xl transition-[opacity,transform] duration-300 ease-out sm:min-h-[34rem]",
+        "project-card group relative min-h-[30rem] overflow-hidden rounded-panel border border-white/15 bg-slate-950/70 shadow-[0_26px_90px_rgba(0,0,0,0.35)] outline-none transition-[opacity,transform] duration-300 ease-out sm:min-h-[34rem]",
         active ? "scale-100 opacity-100" : "scale-[0.92] opacity-[0.58]"
       )}
       data-cursor="hover"
@@ -86,6 +90,24 @@ export const ProjectCard = memo(function ProjectCard({ active, index, project }:
         >
           {getProjectNumber(index)}
         </div>
+        {liveLink ? (
+          <a
+            aria-label={`View ${project.title} live`}
+            className="absolute right-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border-2 border-beige bg-beige px-4 py-2 text-[0.78rem] font-bold uppercase tracking-wide text-slate-950 shadow-[0_0_20px_5px_rgba(232,220,200,0.4),0_0_40px_10px_rgba(232,220,200,0.2)] transition-all duration-300 hover:shadow-[0_0_28px_8px_rgba(232,220,200,0.55),0_0_56px_14px_rgba(232,220,200,0.25)] hover:scale-105 focus-ring"
+            data-cursor="hover"
+            href={liveLink.href}
+            onClick={(e) => e.stopPropagation()}
+            rel="noreferrer"
+            target="_blank"
+          >
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+            </span>
+            View Live
+            <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+          </a>
+        ) : null}
       </div>
 
       <div className="relative z-10 -mt-16 flex min-h-[16rem] flex-col justify-end bg-[linear-gradient(180deg,transparent,rgba(2,7,19,0.82)_28%,rgba(2,7,19,0.98))] p-4 sm:-mt-20 sm:min-h-[18rem] sm:p-7">
@@ -108,7 +130,7 @@ export const ProjectCard = memo(function ProjectCard({ active, index, project }:
             {githubLink ? (
               <a
                 aria-label={`${project.title} GitHub repository`}
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white shadow-inset backdrop-blur transition-colors hover:border-accent hover:text-accent focus-ring sm:h-11 sm:w-11"
+                className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white shadow-inset transition-colors hover:border-accent hover:text-accent focus-ring sm:h-11 sm:w-11"
                 data-cursor="hover"
                 href={githubLink.href}
                 rel="noreferrer"
@@ -120,7 +142,7 @@ export const ProjectCard = memo(function ProjectCard({ active, index, project }:
             {liveLink ? (
               <a
                 aria-label={`${project.title} ${liveLink.label}`}
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white shadow-inset backdrop-blur transition-colors hover:border-amber hover:text-amber focus-ring sm:h-11 sm:w-11"
+                className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white shadow-inset transition-colors hover:border-beige hover:text-beige focus-ring sm:h-11 sm:w-11"
                 data-cursor="hover"
                 href={liveLink.href}
                 rel="noreferrer"
@@ -138,7 +160,7 @@ export const ProjectCard = memo(function ProjectCard({ active, index, project }:
 
             return (
               <span
-                className="inline-flex min-h-8 max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/10 px-2.5 py-1.5 text-[0.75rem] font-semibold text-slate-200 shadow-inset backdrop-blur sm:min-h-9 sm:px-3 sm:text-small"
+                className="inline-flex min-h-8 max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/10 px-2.5 py-1.5 text-[0.75rem] font-semibold text-slate-200 shadow-inset sm:min-h-9 sm:px-3 sm:text-small"
                 key={`${project.id}-${tag}`}
               >
                 {icon ? (

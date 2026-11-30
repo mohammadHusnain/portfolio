@@ -119,7 +119,7 @@ function StackCard({ item }: { item: StackItem }) {
 
   return (
     <article
-      className="group relative grid min-h-28 place-items-center overflow-hidden rounded-panel bg-white/10 p-3 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_18px_44px_rgba(0,0,0,0.22)] backdrop-blur transition-[background-color,box-shadow,transform] duration-200 hover:bg-white/15 hover:shadow-[0_24px_70px_rgba(56,189,248,0.14),inset_0_1px_0_rgba(255,255,255,0.14)] hover:-translate-y-0.5 sm:min-h-32 sm:p-4"
+      className="group relative grid min-h-28 place-items-center overflow-hidden rounded-panel bg-white/10 p-3 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_18px_44px_rgba(0,0,0,0.22)] transition-[background-color,box-shadow,transform] duration-200 hover:bg-white/15 hover:shadow-[0_24px_70px_rgba(56,189,248,0.14),inset_0_1px_0_rgba(255,255,255,0.14)] hover:-translate-y-0.5 sm:min-h-32 sm:p-4"
       data-cursor="hover"
     >
       <Icon
@@ -167,12 +167,12 @@ export function Skills() {
     >
       <div className="portfolio-container relative z-10">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="section-kicker">SKILLS</p>
+          <p className="section-kicker">EXPERTISE</p>
           <SplitHeading
-            accent="Stack"
+            accent="Toolkit"
             accentStyle="gradient-cyan-purple"
             className="mx-auto"
-            lead="Technical"
+            lead="Engineering"
           />
         </div>
 

@@ -23,10 +23,13 @@ const config: Config = {
         coral: "rgb(var(--color-coral) / <alpha-value>)",
         amber: "rgb(var(--color-amber) / <alpha-value>)",
         aqua: "rgb(var(--color-aqua) / <alpha-value>)",
+        burgundy: "rgb(var(--color-burgundy) / <alpha-value>)",
+        beige: "rgb(var(--color-beige) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["var(--font-inter)"],
         display: ["var(--font-outfit)"],
+        serif: ["var(--font-serif)"],
       },
       fontWeight: {
         extralight: "200",

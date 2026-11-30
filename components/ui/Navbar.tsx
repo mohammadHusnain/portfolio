@@ -2,13 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Menu, Sparkles, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import Image from "next/image";
 import { profile } from "@/data/profile";
 import { cx } from "@/lib/utils";
 
 const navLinks = [
   { href: "#portfolio", label: "Portfolio" },
   { href: "#about", label: "About" },
+  { href: "#journey", label: "Journey" },
   { href: "#skills", label: "Skills" },
   { href: "#education", label: "Education" },
   { href: "#projects", label: "Projects" },
@@ -95,8 +97,8 @@ export function Navbar() {
         className={cx(
           "glass-panel glass-cool pointer-events-auto flex max-w-[calc(100vw-2rem)] items-center rounded-full border px-2 transition-all duration-300",
           hasScrolled
-            ? "h-12 gap-2 bg-background/70 shadow-glow backdrop-blur-2xl"
-            : "h-14 gap-3 bg-background/50 backdrop-blur-xl"
+            ? "h-12 gap-2 bg-background/80 shadow-glow backdrop-blur-xl"
+            : "h-14 gap-3 bg-background/60 backdrop-blur-lg"
         )}
       >
         <a
@@ -109,12 +111,14 @@ export function Navbar() {
             handleNavClick("#hero");
           }}
         >
-          <Sparkles
-            aria-hidden="true"
-            className="h-4 w-4 text-amber transition-transform duration-300 group-hover:rotate-12"
-          />
-          <span className="grid h-8 w-8 place-items-center rounded-full border border-accent/45 bg-accent/10 font-display text-[0.72rem] font-bold text-accent shadow-inset">
-            {initials}
+          <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-beige/40 shadow-[0_0_12px_3px_rgba(232,220,200,0.25),0_0_24px_6px_rgba(232,220,200,0.1)]">
+            <Image
+              alt={profile.name}
+              className="h-full w-full object-cover object-[center_20%]"
+              height={40}
+              src={profile.photo}
+              width={40}
+            />
           </span>
         </a>
 
@@ -174,7 +178,7 @@ export function Navbar() {
       <div
         aria-hidden={!isOpen}
         className={cx(
-          "fixed inset-0 z-40 bg-background/45 backdrop-blur-sm transition-opacity md:hidden",
+          "fixed inset-0 z-40 bg-background/60 transition-opacity md:hidden",
           isOpen ? "opacity-100" : "pointer-events-none opacity-0"
         )}
         onClick={closeMenu}

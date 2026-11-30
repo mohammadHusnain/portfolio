@@ -4,11 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { BriefcaseBusiness, Code2, FolderKanban } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { SplitHeading } from "@/components/ui/SplitHeading";
-import { experience } from "@/data/experience";
 import { profile } from "@/data/profile";
 import { skills } from "@/data/skills";
 import { useCountUp } from "@/lib/motion";
-import { getExperienceYearCount, getTechnologyCount } from "@/lib/stats";
+import { getTechnologyCount } from "@/lib/stats";
 
 interface AboutStat {
   icon: LucideIcon;
@@ -63,19 +62,19 @@ export function About() {
   const stats: AboutStat[] = [
     {
       icon: BriefcaseBusiness,
-      label: "Years experience",
+      label: "Years in industry",
       suffix: "+",
-      value: getExperienceYearCount(experience),
+      value: 2,
     },
     {
       icon: FolderKanban,
-      label: "Projects shipped",
+      label: "Products shipped",
       suffix: "+",
       value: 15,
     },
     {
       icon: Code2,
-      label: "Technologies",
+      label: "Tools & frameworks",
       suffix: "",
       value: getTechnologyCount(skills),
     },
@@ -85,11 +84,11 @@ export function About() {
     <section className="section-pad scroll-mt-18" data-section="about" id="about">
       <div className="portfolio-container relative z-10">
         <div data-reveal-item>
-          <p className="section-kicker">PROFILE</p>
+          <p className="section-kicker">ABOUT</p>
           <SplitHeading
-            accent="building end-to-end web applications."
+            accent="shipping resilient web platforms."
             accentStyle="amber"
-            lead="Full stack engineer"
+            lead="Product-minded engineer"
           />
           <p className="mt-5 max-w-3xl text-small text-muted sm:mt-6 sm:text-body">
             {profile.aboutSummary}

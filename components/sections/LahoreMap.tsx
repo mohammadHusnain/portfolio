@@ -32,7 +32,7 @@ export function LahoreMap() {
         />
         <button
           aria-label="Lahore, Pakistan marker"
-          className="absolute left-1/2 top-1/2 z-10 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-accent bg-background/80 text-accent shadow-glow backdrop-blur transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+          className="absolute left-1/2 top-1/2 z-10 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-accent bg-background/80 text-accent shadow-glow transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
           data-cursor="hover"
           onMouseEnter={() => setMarkerHovered(true)}
           onMouseLeave={() => setMarkerHovered(false)}
@@ -43,7 +43,7 @@ export function LahoreMap() {
           <MapPin aria-hidden="true" className="h-5 w-5" />
         </button>
         <div
-          className={`absolute left-1/2 top-[calc(50%-4rem)] z-10 w-max max-w-[15rem] -translate-x-1/2 rounded-control border border-border bg-surface/90 px-4 py-2 text-center text-small font-semibold text-foreground shadow-glow backdrop-blur transition-all duration-300 ${
+          className={`absolute left-1/2 top-[calc(50%-4rem)] z-10 w-max max-w-[15rem] -translate-x-1/2 rounded-control border border-border bg-surface/90 px-4 py-2 text-center text-small font-semibold text-foreground shadow-glow transition-all duration-300 ${
             markerHovered
               ? "translate-y-0 opacity-100"
               : "pointer-events-none translate-y-2 opacity-0"

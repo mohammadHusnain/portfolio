@@ -1,26 +1,38 @@
 import dynamic from "next/dynamic";
 import { Hero } from "@/components/sections/Hero";
+import { SectionLoader } from "@/components/ui/SectionLoader";
 
-const Portfolio = dynamic(() =>
-  import("@/components/sections/Portfolio").then((mod) => mod.Portfolio)
+const Portfolio = dynamic(
+  () => import("@/components/sections/Portfolio").then((mod) => mod.Portfolio),
+  { loading: () => <SectionLoader label="Selected Work" /> }
 );
-const About = dynamic(() =>
-  import("@/components/sections/About").then((mod) => mod.About)
+const About = dynamic(
+  () => import("@/components/sections/About").then((mod) => mod.About),
+  { loading: () => <SectionLoader label="About" /> }
 );
-const Skills = dynamic(() =>
-  import("@/components/sections/Skills").then((mod) => mod.Skills)
+const Journey = dynamic(
+  () => import("@/components/sections/Journey").then((mod) => mod.Journey),
+  { loading: () => <SectionLoader label="Journey" /> }
 );
-const Education = dynamic(() =>
-  import("@/components/sections/Education").then((mod) => mod.Education)
+const Skills = dynamic(
+  () => import("@/components/sections/Skills").then((mod) => mod.Skills),
+  { loading: () => <SectionLoader label="Skills" /> }
 );
-const Projects = dynamic(() =>
-  import("@/components/sections/Projects").then((mod) => mod.Projects)
+const Education = dynamic(
+  () => import("@/components/sections/Education").then((mod) => mod.Education),
+  { loading: () => <SectionLoader label="Education" /> }
 );
-const Socials = dynamic(() =>
-  import("@/components/sections/Socials").then((mod) => mod.Socials)
+const Projects = dynamic(
+  () => import("@/components/sections/Projects").then((mod) => mod.Projects),
+  { loading: () => <SectionLoader label="Projects" /> }
 );
-const Contact = dynamic(() =>
-  import("@/components/sections/Contact").then((mod) => mod.Contact)
+const Socials = dynamic(
+  () => import("@/components/sections/Socials").then((mod) => mod.Socials),
+  { loading: () => <SectionLoader label="Socials" /> }
+);
+const Contact = dynamic(
+  () => import("@/components/sections/Contact").then((mod) => mod.Contact),
+  { loading: () => <SectionLoader label="Contact" /> }
 );
 
 export default function HomePage() {
@@ -29,6 +41,7 @@ export default function HomePage() {
       <Hero />
       <Portfolio />
       <About />
+      <Journey />
       <Skills />
       <Education />
       <Projects />

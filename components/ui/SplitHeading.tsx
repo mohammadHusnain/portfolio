@@ -41,7 +41,7 @@ export function SplitHeading({
         className
       )}
     >
-      {lead ? <span className="split-heading__lead">{lead}</span> : null}
+      {lead ? <span className="split-heading__lead font-serif italic">{lead}</span> : null}
       {accent ? (
         <span
           className={cx("split-heading__accent", accentClasses[accentStyle])}

@@ -3,12 +3,12 @@ import type { Profile } from "@/types";
 export const profile: Profile = {
   name: "Muhammad Husnain",
   title:
-    "Full Stack Engineer (React.js | Next.js | Node.js | Express.js | MongoDB | AWS)",
+    "Product Engineer & Full-Stack Developer | React · Next.js · Node.js · AWS",
   photo: "/images/profile/husnain-hd.png",
   summary:
-    "Results-driven Full Stack Engineer with hands-on industry experience designing, building, and deploying end-to-end web applications. Proficient across React.js, Next.js, Node.js, Express.js, MongoDB, with cloud deployment on AWS (EC2, S3, CloudFront, Elastic Beanstalk). Delivered measurable performance improvements, REST API integrations, and reusable component systems in Agile environments.",
+    "Product-minded Full Stack Engineer with 2+ years of professional experience shipping web platforms end-to-end — from product discovery and architecture through deployment and iteration. I bridge the gap between what users need and what the codebase delivers, working across React, Next.js, Node.js, and AWS to build systems that scale under real traffic and real deadlines.",
   aboutSummary:
-    "I turn product requirements into dependable web platforms, from polished interfaces to APIs and cloud-ready releases. I focus on maintainable architecture, clear collaboration, and performance work that keeps applications fast as they grow.",
+    "I own features from product brief to production release. My work spans interactive map platforms, construction-tech SaaS, and AI-powered tools — always with a focus on measurable outcomes, clean architecture, and fast iteration cycles that keep teams shipping confidently.",
   socials: [
     {
       label: "LinkedIn",

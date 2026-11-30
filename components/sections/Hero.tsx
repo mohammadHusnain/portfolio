@@ -18,10 +18,10 @@ function getLeadSummary(summary: string): string {
 }
 
 const heroRoles = [
-  "MERN",
-  "AI Integrations",
-  "Scalable Web Apps",
-  "SaaS Services",
+  "Product Architecture",
+  "Full-Stack Engineering",
+  "Cloud-Native Systems",
+  "AI Integration",
 ];
 
 function RotatingTagline({ phrases }: { phrases: string[] }) {
@@ -33,7 +33,7 @@ function RotatingTagline({ phrases }: { phrases: string[] }) {
         <AnimatePresence mode="wait">
           <motion.span
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 bg-[linear-gradient(90deg,#fbbf24,#fb923c,#fef3c7)] bg-clip-text font-display text-[clamp(1.05rem,5vw,1.7rem)] font-bold text-transparent drop-shadow-[0_0_18px_rgba(251,191,36,0.35)]"
+            className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 bg-[linear-gradient(90deg,#E8DCC8,#701F35,#E8DCC8)] bg-clip-text font-display text-[clamp(1.05rem,5vw,1.7rem)] font-bold text-transparent drop-shadow-[0_0_18px_rgba(232,220,200,0.35)]"
             exit={{ opacity: 0, y: -22 }}
             initial={{ opacity: 1, y: 0 }}
             key={activeWord}
@@ -62,8 +62,8 @@ export function Hero() {
 
       <div className="portfolio-container relative z-10 grid items-center gap-8 pt-5 sm:gap-10 sm:pt-8 lg:min-h-[calc(100svh-9rem)] lg:grid-cols-[minmax(0,0.96fr)_minmax(300px,0.72fr)] lg:gap-12">
         <div className="mx-auto max-w-5xl text-center">
-          <p className="mx-auto font-display text-[clamp(1rem,5vw,1.35rem)] font-bold uppercase text-foreground/90 sm:text-h4">
-            FULL STACK ENGINEER
+          <p className="mx-auto font-serif text-[clamp(1rem,5vw,1.35rem)] font-bold italic uppercase text-foreground/90 sm:text-h4">
+            PRODUCT ENGINEER
           </p>
           <h1 className="mt-3 font-display text-[clamp(2.35rem,13vw,4.7rem)] font-bold uppercase leading-[0.94] text-foreground sm:mt-4 sm:text-[clamp(3.6rem,10vw,7.25rem)] sm:leading-[0.92]">
             {profile.name.split(" ").map((namePart) => (
@@ -89,7 +89,7 @@ export function Hero() {
               View CV
             </a>
             <a
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/45 bg-white/10 px-6 py-3 text-small font-bold uppercase text-foreground shadow-inset backdrop-blur transition-[border-color,background-color,transform] hover:-translate-y-0.5 hover:border-amber/70 hover:bg-white/20 focus-ring sm:w-fit"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/45 bg-white/10 px-6 py-3 text-small font-bold uppercase text-foreground shadow-inset transition-[border-color,background-color,transform] hover:-translate-y-0.5 hover:border-beige/70 hover:bg-white/20 focus-ring sm:w-fit"
               data-cursor="hover"
               download
               href="/resume.pdf"

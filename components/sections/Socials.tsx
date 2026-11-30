@@ -26,16 +26,16 @@ export function Socials() {
     >
       <div className="portfolio-container relative z-10">
         <div className="max-w-3xl" data-reveal-item>
-          <p className="section-kicker">SOCIALS</p>
+          <p className="section-kicker">CONNECT</p>
           <SplitHeading
-            accent="Links"
+            accent="Connect"
             accentStyle="gradient-amber-white"
-            lead="Social"
+            lead="Let's"
           />
         </div>
 
         <div
-          className="mx-auto mt-10 flex max-w-3xl flex-col overflow-hidden rounded-[1.5rem] border border-white/45 bg-white/20 shadow-[0_24px_80px_rgba(120,53,15,0.16)] backdrop-blur sm:mt-12 sm:flex-row sm:rounded-full"
+          className="mx-auto mt-10 flex max-w-3xl flex-col overflow-hidden rounded-[1.5rem] border border-beige/30 bg-white/20 shadow-[0_24px_80px_rgba(112,31,53,0.16)] sm:mt-12 sm:flex-row sm:rounded-full"
           data-reveal-item
         >
           {profile.socials.map((social, index) => {
@@ -44,7 +44,7 @@ export function Socials() {
             return (
               <a
                 aria-label={social.label}
-                className="group relative flex min-h-20 w-full flex-1 items-center justify-center gap-3 border-white/35 bg-white/55 px-4 py-5 text-[#071528] transition-[background-color,transform,box-shadow] hover:z-10 hover:scale-[1.015] hover:bg-white/75 hover:shadow-[0_0_48px_rgba(251,191,36,0.22)] focus-ring sm:min-h-28 sm:gap-4 sm:px-8 sm:py-6"
+                className="group relative flex min-h-20 w-full flex-1 items-center justify-center gap-3 border-beige/25 bg-white/55 px-4 py-5 text-[#071528] transition-[background-color,transform,box-shadow] hover:z-10 hover:scale-[1.015] hover:bg-white/75 hover:shadow-[0_0_48px_rgba(112,31,53,0.22)] focus-ring sm:min-h-28 sm:gap-4 sm:px-8 sm:py-6"
                 data-cursor="hover"
                 href={social.href}
                 key={social.platform}

@@ -2,12 +2,37 @@ import type { Experience } from "@/types";
 
 export const experience: Experience[] = [
   {
+    id: "tamannalabs-full-stack-engineer",
+    company: "TamannaLabs",
+    role: "Full Stack Engineer",
+    location: "Remote",
+    startDate: "Jul 2026",
+    endDate: "Present",
+    summary: null,
+    achievements: [
+      "Own end-to-end product features for TamannaMap — a live, map-based real-estate platform serving UAE agencies — from requirements gathering through deployment, shipping major capabilities including interactive Mapbox-powered property search, client-specific catalogue builders, and one-click branded voucher generation.",
+      "Architected and delivered the Ezelogs construction-tech SaaS platform connecting preconstruction, field execution, cost controls, and compliance into a single role-aware workspace, replacing fragmented toolchains for project teams.",
+      "Drove cross-functional collaboration with product, design, and QA to maintain sub-2-week feature cycles while keeping zero critical production incidents across both platforms.",
+    ],
+    technologies: [
+      "React.js",
+      "Next.js",
+      "Node.js",
+      "TypeScript",
+      "Mapbox GL",
+      "Zustand",
+      "TanStack Query",
+      "AWS",
+    ],
+    url: null,
+  },
+  {
     id: "bugmonks-full-stack-developer",
     company: "BugMonks",
     role: "Full Stack Developer",
     location: "Lahore, PK",
     startDate: "Sep 2025",
-    endDate: "Present",
+    endDate: "Jun 2026",
     summary: null,
     achievements: [
       "Engineered and deployed full-stack features using React.js + Node.js + MongoDB; built a reusable TypeScript component library adopted across 3 production modules, reducing feature delivery time by 20% and eliminating ~30% redundant UI code.",
@@ -26,9 +51,9 @@ export const experience: Experience[] = [
     url: null,
   },
   {
-    id: "adam-technologies-junior-full-stack-developer",
+    id: "adam-technologies-full-stack-developer-intern",
     company: "Adam Technologies",
-    role: "Junior Full Stack Developer",
+    role: "Full Stack Developer Intern",
     location: "Lahore, PK",
     startDate: "May 2024",
     endDate: "Sep 2024",

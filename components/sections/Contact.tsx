@@ -105,10 +105,10 @@ export function Contact() {
   }
 
   const inputClassName =
-    "peer w-full rounded-full border border-cyan-200/20 bg-slate-950/60 px-4 pb-3 pt-8 text-white outline-none shadow-inset transition-[border-color,box-shadow,background-color] placeholder:text-transparent focus:border-cyan-200 focus:bg-slate-950/70 focus:shadow-[0_0_0_3px_rgba(103,232,249,0.14)] disabled:opacity-60 sm:px-5";
-  const textAreaClassName = `${inputClassName} min-h-36 resize-y rounded-[1.5rem] sm:min-h-44`;
+    "peer w-full rounded-full border border-beige/20 bg-slate-950/60 px-4 pb-3 pt-8 text-white outline-none shadow-inset transition-[border-color,box-shadow,background-color] placeholder:text-transparent focus:border-beige focus:bg-slate-950/70 focus:shadow-[0_0_0_3px_rgba(232,220,200,0.14)] disabled:opacity-60 sm:px-5";
+  const textAreaClassName = `${inputClassName} min-h-36 resize-y !rounded-[1.5rem] sm:min-h-44`;
   const labelClassName =
-    "pointer-events-none absolute left-4 top-3 text-[0.68rem] font-semibold uppercase text-cyan-100/70 transition-colors peer-focus:text-cyan-100 sm:left-5";
+    "pointer-events-none absolute left-4 top-3 text-[0.68rem] font-semibold uppercase text-beige/70 transition-colors peer-focus:text-beige sm:left-5";
   const isSubmitting = submitState === "submitting";
 
   return (
@@ -119,13 +119,13 @@ export function Contact() {
     >
       <div className="portfolio-container relative z-10">
         <div className="mx-auto max-w-4xl text-center" data-reveal-item>
-          <p className="section-kicker">CONTACT</p>
+          <p className="section-kicker">REACH OUT</p>
           <SplitHeading
-            accent="something."
+            accent="Conversation"
             accentStyle="gradient-teal"
-            lead="Let's build"
+            lead="Start"
           />
-          <div className="mt-6 inline-flex max-w-full flex-wrap items-center justify-center rounded-panel border border-white/65 bg-white/80 px-4 py-3 text-center text-small font-semibold text-[#071528] shadow-[0_18px_48px_rgba(120,53,15,0.14)] backdrop-blur sm:mt-7 sm:rounded-full sm:px-5">
+          <div className="mt-6 inline-flex max-w-full flex-wrap items-center justify-center rounded-panel border border-beige/40 bg-white/80 px-4 py-3 text-center text-small font-semibold text-[#071528] shadow-[0_18px_48px_rgba(112,31,53,0.14)] sm:mt-7 sm:rounded-full sm:px-5">
             <Mail aria-hidden="true" className="mr-2 h-4 w-4 shrink-0" />
             <span className="min-w-0 break-all">{profile.contact.email}</span>
           </div>
@@ -190,7 +190,7 @@ export function Contact() {
                 suppressHydrationWarning
                 value={form.message}
               />
-              <span className={labelClassName}>Your Message</span>
+              <span className={`${labelClassName} !left-6`}>Your Message</span>
               {errors.message ? (
                 <span className="mt-2 block text-small normal-case text-coral">
                   {errors.message}
@@ -199,7 +199,7 @@ export function Contact() {
             </label>
 
             <button
-              className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full border border-cyan-200/45 bg-slate-950/70 px-5 py-4 text-small font-bold uppercase text-white shadow-[0_0_34px_rgba(103,232,249,0.16),inset_0_1px_0_rgba(255,255,255,0.12)] transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-cyan-100 hover:shadow-[0_0_48px_rgba(103,232,249,0.25),inset_0_1px_0_rgba(255,255,255,0.16)] focus-ring disabled:pointer-events-none disabled:opacity-60 sm:px-6"
+              className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full border border-beige/30 bg-slate-950/70 px-5 py-4 text-small font-bold uppercase text-white shadow-[0_0_34px_rgba(232,220,200,0.12),inset_0_1px_0_rgba(255,255,255,0.12)] transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-beige hover:shadow-[0_0_48px_rgba(232,220,200,0.25),inset_0_1px_0_rgba(255,255,255,0.16)] focus-ring disabled:pointer-events-none disabled:opacity-60 sm:px-6"
               data-cursor="hover"
               disabled={isSubmitting}
               type="submit"
@@ -223,7 +223,7 @@ export function Contact() {
             <div className="relative z-10 mt-5 text-small">
               <span
                 className={
-                  submitState === "success" ? "text-aqua" : "text-coral"
+                  submitState === "success" ? "text-beige" : "text-coral"
                 }
               >
                 {statusMessage}
@@ -232,7 +232,6 @@ export function Contact() {
           ) : null}
         </form>
 
-        <div className="glow-divider mt-10 sm:mt-14" data-reveal-item />
       </div>
     </section>
   );

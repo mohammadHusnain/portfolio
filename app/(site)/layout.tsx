@@ -8,9 +8,9 @@ interface SiteLayoutProps {
 
 export default function SiteLayout({ children }: SiteLayoutProps) {
   return (
-    <div className="relative z-10 min-h-screen">
+    <div className="relative z-10 flex min-h-screen flex-col">
       <Navbar />
-      {children}
+      <div className="flex-1">{children}</div>
       <Footer />
     </div>
   );

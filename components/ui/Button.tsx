@@ -4,11 +4,11 @@ import { cx } from "@/lib/utils";
 export type ButtonVariant = "primary" | "secondary" | "ghost";
 
 const baseButtonClassName =
-  "inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-small font-semibold uppercase shadow-inset backdrop-blur transition-[background-color,border-color,color,box-shadow,transform] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-small font-semibold uppercase shadow-inset transition-[background-color,border-color,color,box-shadow,transform] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
 
 const buttonVariants: Record<ButtonVariant, string> = {
   primary:
-    "border border-accent bg-accent text-accent-foreground shadow-glow hover:-translate-y-0.5 hover:border-aqua hover:bg-aqua focus-visible:outline-accent",
+    "border border-accent bg-accent text-accent-foreground shadow-glow hover:-translate-y-0.5 hover:border-beige hover:bg-beige focus-visible:outline-accent",
   secondary:
     "border border-accent/50 bg-surface/45 text-foreground hover:-translate-y-0.5 hover:border-accent hover:bg-surface-hover/70 hover:shadow-glow focus-visible:outline-accent",
   ghost:
