@@ -26,13 +26,6 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<SectionId>("#hero");
   const [hasScrolled, setHasScrolled] = useState(false);
-  const initials = profile.name
-    .split(" ")
-    .map((part) => part.at(0))
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("");
-
   useEffect(() => {
     let frameId = 0;
 
